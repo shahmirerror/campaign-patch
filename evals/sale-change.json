@@ -1,0 +1,18 @@
+{
+  "description": "Seeded local fixtures. Each label is asset/page/rule/state, not a count of individual occurrences. Page 0 means editable source text.",
+  "expected": [
+    ["caption.md", 0, "discount", "new"],
+    ["caption.md", 0, "launch-date", "new"],
+    ["discount-card.jpg", 1, "discount", "old"],
+    ["discount-card.jpg", 1, "launch-date", "old"],
+    ["poster.pdf", 1, "discount", "old"],
+    ["poster.pdf", 1, "launch-date", "old"],
+    ["poster.pdf", 2, "discount", "new"],
+    ["poster.pdf", 2, "launch-date", "new"],
+    ["stale-story.png", 1, "discount", "old"],
+    ["stale-story.png", 1, "launch-date", "old"],
+    ["story.svg", 0, "discount", "new"],
+    ["story.svg", 0, "launch-date", "new"]
+  ],
+  "negative_assets": ["unrelated-growth.png"]
+}

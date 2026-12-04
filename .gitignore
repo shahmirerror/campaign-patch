@@ -4,3 +4,6 @@ demo-review/
 demo-delivery/
 .campaign-patch-*/
 .campaign-review-*/
+.campaign-audit-*/
+demo-audit/
+/discovery-eval.json

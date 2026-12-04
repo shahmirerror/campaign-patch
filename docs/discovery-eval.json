@@ -1,0 +1,38 @@
+{
+  "suite": "sale-change/1",
+  "scope": "Seeded local fixtures. Each label is asset/page/rule/state, not a count of individual occurrences. Page 0 means editable source text.",
+  "expected_labels": 12,
+  "python": "3.12.14",
+  "tool_versions": {
+    "tesseract": "tesseract 5.5.0",
+    "pdfinfo": "pdfinfo version 26.05.0",
+    "pdftoppm": "pdftoppm version 26.05.0",
+    "pdftotext": "pdftotext version 25.03.0"
+  },
+  "fixture_sha256": {
+    "caption.md": "031f5db99fa747f9e203746b12b9da732a05d6446677aa916027e93a106b2314",
+    "discount-card.jpg": "23b6d9730a8b75ed51fe8fc4acb7dd8eccd635add1004f4a73157323da5e05d2",
+    "poster.pdf": "b3302cfd0f19cca47582573c8576e5cb6c96cf103a1c911c6f7d073b87992f12",
+    "stale-story.png": "e94f702e2f2a54ed93189af68af8efef99277d3d0640d65cac463617d66c336c",
+    "story.svg": "e78d0725b1cda96ac47f519033bde7768b9e9caf8f23006bc1bc3cc83152a1fe",
+    "unrelated-growth.png": "533b83a4db88921648dacfae2e7d34e1bad79fbc0187ea038dce44b6399adeba"
+  },
+  "true_positives": 12,
+  "false_positives": [],
+  "false_negatives": [],
+  "uncertain_labels": [],
+  "negative_asset_hits": [],
+  "originals_unchanged": true,
+  "asset_coverage": {
+    "caption.md": "inspected",
+    "discount-card.jpg": "inspected",
+    "poster.pdf": "uncertain",
+    "stale-story.png": "uncertain",
+    "story.svg": "inspected",
+    "unrelated-growth.png": "inspected"
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "passed": true,
+  "limitations": "Seeded English fixtures only. These figures do not estimate accuracy on unseen client campaigns or certify page-wide readability."
+}
