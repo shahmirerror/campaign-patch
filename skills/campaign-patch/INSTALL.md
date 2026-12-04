@@ -5,9 +5,11 @@ or `<project>/.agents/skills/` for one project. Keep SKILL.md, agents/, referenc
 scripts/ and LICENSE together. Start a new Codex chat and type `$campaign-patch`.
 
 Requires Python 3.10+. The bundled command uses the Python standard library only.
-It edits supported UTF-8 source assets into a separate output folder. Images, PDFs,
-native design projects and finished video require manual/native-tool work. Read
-references/format-support.md for the exact scope.
+It edits supported UTF-8 source assets into a separate output folder. Optional read-only
+image discovery needs local Tesseract; PDF previews need Poppler (`pdfinfo`, `pdftoppm`),
+and `pdftotext` adds encoded-text checks. Images and PDFs are not automatically edited.
+Native design projects and finished video require native-tool work. Read
+references/format-support.md and references/discovery.md for the exact scope.
 
 To inspect the CLI without executing any campaign edits:
 

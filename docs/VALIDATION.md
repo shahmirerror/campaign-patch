@@ -1,67 +1,71 @@
-# Validation record — 0.1.0
+# Validation record — 0.2.0
 
-Executed on December 4, 2026 in the selected Linux Cloud environment with Python 3.12.14
-and headless Chromium. This records observed checks, not a guarantee for arbitrary assets.
+Executed on December 4, 2026 in the selected Linux Cloud environment with Python 3.12.14,
+Tesseract 5.5.0 and local Poppler tools. Exact tool versions and fixture SHA-256 values
+are recorded in [discovery-eval.json](discovery-eval.json).
 
-## Automated behavior checks
+## Tests actually executed
 
-`python3 -m unittest discover -s tests -v`: **27 tests passed**.
+`python3 -m unittest discover -s tests -v`: **59 tests passed**, including the actual PNG OCR
+and two-page PDF integration tests. No optional integration tests were skipped locally.
 
-Coverage includes an actual plan/apply/verify CLI round trip; original-byte preservation;
-UTF-8 BOM and CRLF caption preservation; cue timing and inline-tag preservation;
-HTML script/style/template/comment protection; quoted URL handling and escaping;
-SVG geometry preservation and XML parseability; literal boundaries; simultaneous rules;
-file scoping; missing/count-mismatched requests; stale and modified plans; newly added
-source files; modified/missing/extra output files; altered receipt/review; path traversal;
-symlink exclusion; interrupted write cleanup; source-size cap; report HTML escaping;
-and manual handling of binary, malformed or non-UTF-8 sources.
+The 27 existing source-edit tests still pass. New tests cover percent/number-word forms,
+explicit aliases, old/new ambiguity, misleading numbers, confidence, OCR boxes/quoted text,
+native PDF box scaling, source maps, missing tools, timeouts, empty scans, PDF truncation,
+empty/out-of-scope campaigns, protected HTML/subtitle metadata, unchanged originals,
+changed inventory and source drift during audit, report escaping and CLI exit behavior.
 
-The tests caught a review-integrity bug involving newline normalization. Review HTML
-now uses explicit UTF-8 byte writes and byte comparison; the real CRLF CLI test passes.
+The real PDF demo exposed an OCR miss (`twenty` read as `wenty`). Encoded PDF text is now
+checked separately when pdftotext is available, retaining its distinct method and the
+OCR-wide uncertainty. Native text is not presented as a visual-quality certification.
 
-## Complete demo
+## Seeded discovery evaluation
 
-The included seven-asset campaign produces **14 replacements across six source files**:
-7 date replacements, 6 discount replacements and 1 complete HTML URL replacement.
-Originals remain unchanged. `flattened-story.png` is deliberately not revised; it is
-listed for manual/native-tool work. Final tool status:
+`python3 tests/evaluate_discovery.py --out <new-result.json>` ran the actual CLI against a
+fresh copy of the committed sale-change fixtures, without mocked OCR or PDF output.
 
-```text
-VERIFIED_PATCH_SET_WITH_MANUAL_REVIEW
-```
+| Measure | Observed |
+|---|---|
+| Labeled asset/page/field/state cases | 12 |
+| Expected labels detected | 12 |
+| Unexpected labels | 0 |
+| Missed labeled fields | 0 |
+| Hits on the unrelated 120% negative | 0 |
+| Old-detail candidates | 6 |
+| Assets with uncertain OCR-wide coverage | 2 |
+| Original fixture bytes changed | 0 |
 
-The `voiceover.txt` change is only a script edit. No audio was generated or listened to,
-and no subtitle synchronization against finished video is claimed.
+These are small controlled English fixtures, not a representative client benchmark.
+The metric is a set of asset/page/field/state labels, not an occurrence-level count.
+Correct target labels do not establish that every word on a page was recognized correctly.
 
-## Render checks
+## Render verification
 
-`tests/check_render.py` was run against the generated demo review and patch set using
-Playwright and `/usr/bin/chromium`. Playwright is optional development tooling, not
-a runtime dependency of the skill CLI.
+The actual discovery audit was rendered in Chromium at 1280 px and 390 px. Automated
+checks verified five decoded media previews, eight finding boxes within their page
+coordinate systems, three needs-source-edit assets, two new-value-seen sources, the
+unrelated-number result, and the explicit export-to-source hint. Screenshots of the
+highlighted stale graphic and mobile report were visually inspected.
 
-- Review HTML rendered at 1280 px and 390 px with no document-level horizontal overflow.
-- Revised landing page rendered at both widths with the new offer, date and URL present.
-- Landing offer container did not overflow.
-- Revised SVG rendered with its new date/discount; every SVG text box stayed within canvas bounds.
-- Saved screenshots were visually inspected. A cramped mobile table was changed to stacked,
-  labeled rows and the render checks were rerun.
+The original source-revision demo was rerun with 0.2.0: 14 replacements in six files,
+verified patch set with manual work remaining. Its review and landing page rendered at
+both widths, and its revised SVG text fit within the canvas. Originals were preserved.
 
-Screenshots are in `docs/screenshots/`. `docs/example-review.html` is a static copy of the
-sample plan review; generate a new plan for your own campaign.
+Reproducible checks: `tests/check_audit_render.py` and `tests/check_render.py`.
+Optional Playwright is only needed for these development checks, not the CLI.
+The portable [sample audit](sale-audit/audit.html) includes its preview copies.
 
-## Skill packaging
+## What remains unverified
 
-Skill YAML frontmatter, its linked format reference and Codex interface metadata were
-parsed and checked. The complete skill was installed in this Cloud environment's personal
-skill directory. `codex debug prompt-input` exposed its name/description and SKILL.md path.
-This is a discovery check, not a paid model evaluation of natural-language behavior.
+Real client campaigns, other OCR languages, native design applications, finished video,
+spoken audio and automatic export regeneration have not been evaluated. OCR may miss
+or misread text; native PDF text may be hidden, clipped or inconsistent with its rendering.
+File/page/timeout budgets can leave coverage gaps. Both workflows report their own scope
+and cannot certify that an entire campaign is ready to publish.
 
-## Limits
+Cross-platform jobs and a dedicated actual-OCR fixture evaluation are configured in
+[GitHub Actions](https://github.com/shahmirerror/campaign-patch/actions/workflows/check.yml).
+The previous hosted run could not start due to GitHub account billing; consult current
+runs for hosted results. No cross-platform success is inferred from this Linux run.
 
-Windows/macOS and Python 3.10 are configured as GitHub Actions test targets. Consult the
-[workflow runs](https://github.com/shahmirerror/campaign-patch/actions/workflows/check.yml)
-for their current results; the local run described above used Linux and Python 3.12.
-Real client campaigns, native design applications,
-OCR, speech transcription, finished-video edits and publishing have not been validated.
-The CLI cannot establish that every old fact has disappeared from an entire campaign.
-Its successful status applies to the supported changed-source patch set.
+[Historical 0.1.0 validation record](VALIDATION-0.1.md).

@@ -1,0 +1,6 @@
+{
+  "changes": [
+    {"id": "discount", "old": "20%", "new": "25%"},
+    {"id": "launch-date", "old": "June 12", "new": "June 19", "aliases": ["12 June"]}
+  ]
+}

@@ -2,146 +2,147 @@
 
 [![Checks](https://github.com/shahmirerror/campaign-patch/actions/workflows/check.yml/badge.svg)](https://github.com/shahmirerror/campaign-patch/actions/workflows/check.yml)
 
-**The launch moved. Fix the campaign, not just the caption.**
+**The copy changed. Did the exports?**
 
-A local Codex skill and dependency-free Python tool for last-minute campaign revisions.
-Preview approved changes across copy, HTML, SVG text, and subtitles; produce revised source
-files in a separate folder; verify the patch set and identify manual work left over.
+A Codex skill and local Python tool for finding stale campaign details and making reviewable
+source revisions. Catch the old offer inside a flattened graphic, even after the caption was
+updated. Highlight the evidence, preserve originals, and say what still needs native-tool work.
 
-![Actual Campaign Patch report: six revised source files, fourteen replacements, and one asset flagged for manual review](docs/screenshots/review-overview.png)
+![Actual audit highlighting the old discount and launch date inside a flattened story graphic](docs/screenshots/audit-stale-story-1280.png)
 
-*Screenshot of the generated review from the included campaign. The demo changes June 12 →
-June 19 and 20% → 25%; its flattened PNG is explicitly left for manual review.*
+*Real local audit of the included synthetic campaign. The mapped SVG already says 25% / June 19;
+its stale PNG still says 20% / June 12. The boxes are report overlays, not edits to the PNG.*
 
 ```text
-Use $campaign-patch. The launch moved from June 12 to June 19,
-and the offer changed from 20% to 25%. Update this campaign folder.
+Use $campaign-patch. We changed the offer from 20% to 25%
+and moved the launch from June 12 to June 19.
+Find the old details across the campaign and preview the supported source edits.
 ```
 
-Version 0.1.0 is a working source-editing MVP. It does not edit arbitrary Photoshop,
-Figma, Illustrator or video project files. It does not perform OCR or transcription.
-Flat graphics, finished videos and unsupported files are listed for manual review.
+## What 0.2.0 does
 
-## Install the skill
+| Workflow | Output |
+|---|---|
+| Find details in PNG/JPEG | Local English OCR, confidence, highlighted locations |
+| Inspect PDF exports | Per-page raster/OCR plus positioned encoded-text findings when available |
+| Find variations | `20%`, `20 percent`, `twenty percent`, case/spacing variants and explicit aliases |
+| Connect an export to a source | Display a supplied mapping; never invent provenance |
+| Revise supported sources | Exact edits in text, Markdown, HTML, SVG text and SRT/VTT captions |
+| Verify a patch set | Check planned output bytes; refuse stale plans and overwrite attempts |
 
-Clone this repository:
+This version does **not** automatically edit PNG/JPEG/PDF exports, open native design projects,
+transcribe finished videos, or publish campaigns. OCR findings are review candidates. A no-match
+result is not an approval or proof that an asset is current.
+
+## Install
 
 ```sh
 git clone https://github.com/shahmirerror/campaign-patch.git
 cd campaign-patch
 ```
 
-Copy the **entire** `skills/campaign-patch` directory into either:
+Copy the **entire** `skills/campaign-patch` folder to `~/.agents/skills/campaign-patch/` for
+personal use, or `<project>/.agents/skills/campaign-patch/` for one project. Keep both scripts,
+the references, metadata and license. Start a new Codex chat and type `$campaign-patch`.
 
-- `~/.agents/skills/campaign-patch/` for personal use;
-- `<project>/.agents/skills/campaign-patch/` for one project.
+Python 3.10+ is required. The literal editing workflow uses only the standard library.
+Optional image discovery requires **Tesseract with English language data**. PDF discovery
+also requires **Poppler** (`pdfinfo`, `pdftoppm`); `pdftotext` is recommended for encoded text.
+These tools must be on PATH. No hosted OCR, extra API key or Python packages are used by
+the CLI. Codex itself uses your normal account/model access.
 
-Start a new Codex chat and invoke `$campaign-patch`. Python 3.10+ is required. No API keys,
-pip packages, Node installation or network access are required by the bundled CLI.
-Codex itself uses your normal account/model access. This repository has not been published
-to a marketplace, so no marketplace installation command is claimed.
+## Demo 1: catch the forgotten export
 
-## See the demo
+The seeded sale campaign has current Markdown/SVG sources, a stale PNG/JPEG, a two-page PDF
+containing both versions, and a negative image with an unrelated `120%` figure.
 
-| Original story | Revised editable SVG, rendered |
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py audit --root examples/sale-change --changes examples/sale-changes.json --source-map examples/sale-source-map.json --out demo-audit
+```
+
+Open `demo-audit/audit.html`; keep `previews/` beside it. The CLI never changes originals.
+
+![Actual audit overview showing candidates and uncertain coverage](docs/screenshots/audit-overview-1280.png)
+
+On the local seeded evaluation, all **12 labeled asset/page/field/state cases** were detected,
+including six old-detail candidates, with no unexpected labels. The `120%` negative produced
+no match for `20%`. **Two assets still had uncertain page-wide OCR coverage**—visible in the
+report. These small controlled results do not estimate accuracy on real client campaigns.
+
+Reproduce the evaluation with the same optional tools:
+
+```sh
+python3 tests/evaluate_discovery.py --out discovery-eval.json
+```
+
+[Labels](evals/sale-change.json) · [Recorded local results](docs/discovery-eval.json) ·
+[Detailed workflow](docs/WORKFLOWS.md) · [Portable sample report](docs/sale-audit/audit.html) ·
+[Matching and coverage contract](skills/campaign-patch/references/discovery.md)
+
+## Demo 2: revise supported source files
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py plan --root examples/summer-launch --changes examples/changes.json --out demo-review
+
+# Inspect demo-review/review.html before producing revised files.
+python3 skills/campaign-patch/scripts/campaign_patch.py apply --plan demo-review/plan.json --out demo-delivery
+
+python3 skills/campaign-patch/scripts/campaign_patch.py verify --plan demo-review/plan.json --out demo-delivery
+```
+
+This sample makes **14 literal replacements in six source files**. Originals stay untouched;
+its flattened PNG remains a separate manual item. Output folders must be new and outside
+the campaign. Use `python` or `py -3` if that is your Python command.
+
+| Original story export | Revised SVG, rendered |
 |---|---|
-| ![Original: 20 percent, June 12](examples/summer-launch/flattened-story.png) | ![Revised: 25 percent, June 19](docs/screenshots/story-after.png) |
+| ![Original: 20 percent, June 12](examples/summer-launch/flattened-story.png) | ![Revised SVG: 25 percent, June 19](docs/screenshots/story-after.png) |
 
-[View the sample revision report](docs/example-review.html).
-The PNG at left is a flattened reference; it remains on the manual-review list. The
-right image is a screenshot of the revised SVG, not an automatically edited PNG.
-
-### Revised landing page
-
-![Actual rendered landing page with the revised launch date and discount](docs/screenshots/landing-1280.png)
-
-The screenshots come from the real local CLI demo and Chromium renders. They are not
-generated concept images. To reproduce them after running the demo, install Playwright
-and its Chromium browser as optional development tools, then run:
-
-```sh
-python3 tests/check_render.py --review demo-review --delivery demo-delivery
-```
-
-Use `--chromium /path/to/chromium` to select an existing browser. The render check saves
-desktop/mobile screenshots and asserts the demo's updated text, URL and layout bounds.
-
-## Try the included campaign
-
-From this repository directory:
-
-```sh
-python3 skills/campaign-patch/scripts/campaign_patch.py plan \
-  --root examples/summer-launch --changes examples/changes.json --out demo-review
-
-# Read demo-review/review.html and inspect the proposed changes.
-python3 skills/campaign-patch/scripts/campaign_patch.py apply \
-  --plan demo-review/plan.json --out demo-delivery
-
-python3 skills/campaign-patch/scripts/campaign_patch.py verify \
-  --plan demo-review/plan.json --out demo-delivery
-```
-
-Use `python` or `py -3` if that is your Python command. Output folders must be new and
-outside the source campaign. The demo makes 14 replacements in 6 supported source files.
-Its flattened PNG still needs manual work; the tool deliberately leaves it untouched.
-
-The delivery contains:
-
-```text
-demo-delivery/
-  patched/             # changed supported files only, preserving relative paths
-  receipt.json         # source-plan identity and proposed output hashes
-  review.html          # differences, match counts, coverage and limitations
-```
-
-This is a patch set, not a complete export. Original source files are never replaced.
-Merge reviewed changes into your actual creative project with its normal workflow.
-Rendering, visual/audio approval and publishing are separate steps.
+`patched/` contains changed supported files only—not a complete campaign export. The delivery
+also includes `receipt.json` and `review.html`. Visual/audio review and publication remain
+separate. Regenerate old plans after upgrading: the verification workflow binds its version.
 
 ## Change requests
 
 ```json
 {
   "changes": [
-    {"id": "date", "old": "June 12", "new": "June 19", "expected_matches": 4},
-    {"id": "discount", "old": "20%", "new": "25%", "files": ["emails/*", "*.svg"]},
-    {"id": "cta", "old": "https://example.com/old", "new": "https://example.com/new", "scope": "url"}
+    {"id": "date", "old": "June 12", "new": "June 19", "aliases": ["12 June"]},
+    {"id": "offer", "old": "20%", "new": "25%", "files": ["emails/*", "*.svg", "*.png", "*.pdf"]}
   ]
 }
 ```
 
-Matching is literal, case-sensitive and bounded by non-word characters. Replacements
-are simultaneous. `url` edits complete quoted href/src/xlink:href values in HTML/SVG;
-plain-text URLs use `text` scope. No regex execution, fuzzy replacement or automatic date
-inference. Read [the complete matching and format contract](skills/campaign-patch/references/format-support.md).
+`aliases` are **discovery only**; `plan`/`apply` still require explicit literal forms. `files`
+scopes both workflows. `expected_matches` can enforce exact replacement counts in plans.
+`scope: "url"` edits complete quoted HTML/SVG href/src values; plaintext links use text scope.
+No regex replacement or broad semantic inference is performed.
 
-## What verification establishes
+Read the [source-edit contract](skills/campaign-patch/references/format-support.md) and
+[discovery contract](skills/campaign-patch/references/discovery.md) for supported formats,
+confidence, aliases, exclusions, limits and exit codes.
 
-The tool recomputes the plan against the source, rejects stale or edited plans, and
-checks the exact changed-file set and output bytes. It refuses to overwrite existing
-output folders. Verify also rejects modified, missing or extra patched files.
-
-`VERIFIED_PATCH_SET_WITH_MANUAL_REVIEW` means those bytes were checked and manual assets
-remain. It does **not** mean a campaign is ready to publish. No-match files may still
-contain paraphrases, embedded image text, entity-split phrases or spoken old details.
-SVG/HTML text changes can overflow. Review renders before delivery.
-
-Plans and HTML reports contain campaign copy and paths. Keep them with the project;
-they are local artifacts, not signed approvals or tamper-proof audit logs.
-
-## Development and validation
+## Development and proof
 
 ```sh
 python3 -m unittest discover -s tests -v
 ```
 
-Tests exercise the actual CLI and temporary campaigns, including byte-preserved originals,
-CRLF/BOM captions, protected markup, literal boundaries, plan drift, output tampering,
-path escape attempts, symlinks, manual formats and blocked exits. See
-[VALIDATION.md](docs/VALIDATION.md) for the checks actually performed on this release.
+Tests cover unchanged originals, HTML/subtitle protection, literal boundaries, aliases,
+confidence, OCR boxes, PDF page coverage, missing tools, stale sources, altered plans,
+output integrity and path handling. Actual OCR/PDF integration tests skip explicitly if
+optional executables are missing. The dedicated CI OCR job installs them and runs the
+seeded evaluation. [Validation records](docs/VALIDATION.md).
 
-Ideas for later versions: OCR/transcript-assisted discovery, native editor adapters,
-rendered layout checks and an asset-to-source map. These are not implemented in 0.1.0.
+Screenshots are Chromium captures of actual generated reports and source renders. Optional
+render checks need Playwright and its Chromium browser:
 
-MIT licensed.
+```sh
+python3 tests/check_audit_render.py --audit demo-audit
+python3 tests/check_render.py --review demo-review --delivery demo-delivery
+```
+
+Use `--chromium /path/to/chromium` for an existing browser. Rebuilding the synthetic media
+fixtures uses the optional development-only `tests/build_sale_demo.py` (Playwright + reportlab).
+
+MIT licensed. Campaign content, previews and reports stay local unless you choose to share them.

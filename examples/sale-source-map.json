@@ -1,0 +1,5 @@
+{
+  "exports": [
+    {"asset": "stale-story.png", "source": "story.svg"}
+  ]
+}

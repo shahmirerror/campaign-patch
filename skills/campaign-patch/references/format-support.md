@@ -1,5 +1,8 @@
 # Format support and matching contract
 
+This is the **literal source-editing** contract. Optional read-only image/PDF discovery,
+normalization, aliases, confidence and source-map behavior are in [discovery.md](discovery.md).
+
 ## Automatic source editing
 
 | Format | What changes | What is preserved / limited |
@@ -18,6 +21,7 @@ Required document: `{"changes": [...]}`. Each entry requires a unique `id`, `old
 - `scope`: `text` (default) or `url`.
 - `files`: a nonempty list of root-relative, case-sensitive glob patterns (default `['*']`). Matching uses Python `fnmatchcase`: `*` **also matches slashes**. `*.html` includes nested HTML. `emails/*` includes every descendant of emails. Paths are never renamed.
 - `expected_matches`: positive integer, the required total replacements for that rule. A mismatch blocks apply. Without it, at least one replacement per rule is required.
+- `aliases`: up to 30 nonempty single-line strings (2000 characters each), used only by `audit` to find old forms. They do not affect literal edits or replacement counts.
 
 Text matches are literal, case-sensitive and require no adjacent Unicode word characters. Thus `20%` does not match inside `120%` or `20%off`; punctuation and spaces are allowed alongside it. No fuzzy matching, case folding, Unicode normalization or semantic inference. Write separate rules for `20 percent` and `20%`. Overlapping old values within one scope are rejected to avoid ambiguous replacements; use separately reviewed passes when necessary. All replacements within a pass are simultaneous, so new text is not processed as another rule's old text.
 
@@ -29,7 +33,7 @@ HTML entities and text split across tags can prevent a phrase match: `June&nbsp;
 
 Hidden files/directories, dependency/generated directories (`node_modules`, `vendor`, `dist`, `build`, `__pycache__`), symlinks, and `.pem`/`.key` files are excluded without reading their content. Keep only campaign assets in the selected source root; this is not a general secret detector.
 
-Every other unsupported file is listed for manual review, including PNG, JPG, GIF, PDF, PSD, AI, MP4, MOV and native editor projects. The script does not inspect their text or audio, preserve editability through an image conversion, or certify their contents. Empty folders are not deliverables.
+Every format unsupported for **editing** is listed for manual review by `plan`, including PNG, JPG, GIF, PDF, PSD, AI, MP4, MOV and native editor projects. Use the separate `audit` command for read-only PNG/JPEG/PDF discovery. Neither workflow preserves editability through image conversion or certifies every asset's contents. Empty folders are not deliverables.
 
 ## Integrity and statuses
 

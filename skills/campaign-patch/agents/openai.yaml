@@ -1,4 +1,4 @@
 interface:
   display_name: "Campaign Patch"
-  short_description: "Revise campaign details with a preview and verified patch set"
-  default_prompt: "Use $campaign-patch to update approved campaign details across my local assets, preview the changes, and verify the separate revised files."
+  short_description: "Find stale campaign details in copy, images and PDFs"
+  default_prompt: "Use $campaign-patch to find outdated details across my campaign, highlight image and PDF findings, and preview and verify approved source edits."

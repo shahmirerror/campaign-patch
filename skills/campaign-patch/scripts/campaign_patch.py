@@ -17,7 +17,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SCHEMA = "campaign-patch/1"
 SUPPORTED = {".txt", ".md", ".html", ".htm", ".svg", ".srt", ".vtt"}
 PRUNED = {"node_modules", "__pycache__", "vendor", "dist", "build"}
@@ -87,7 +87,7 @@ def load_rules(document):
         raise PatchError("Provide between 1 and 100 changes")
     seen = set()
     for rule in rules:
-        if not isinstance(rule, dict) or set(rule) - {"id", "old", "new", "scope", "files", "expected_matches"}:
+        if not isinstance(rule, dict) or set(rule) - {"id", "old", "new", "scope", "files", "expected_matches", "aliases"}:
             raise PatchError("Unknown change fields or invalid change object")
         if not all(isinstance(rule.get(k), str) and rule[k] for k in ("id", "old", "new")):
             raise PatchError("Every change needs nonempty string id, old and new")
@@ -108,6 +108,10 @@ def load_rules(document):
             safe_relative(pattern)
         if "expected_matches" in rule and (type(rule["expected_matches"]) is not int or rule["expected_matches"] < 1):
             raise PatchError("expected_matches must be a positive integer")
+        if "aliases" in rule:
+            aliases = rule["aliases"]
+            if not isinstance(aliases, list) or len(aliases) > 30 or not all(isinstance(a, str) and 0 < len(a) <= 2000 and not any(c in a for c in "\r\n") for a in aliases):
+                raise PatchError("aliases must be a list of at most 30 nonempty single-line strings")
     for i, left in enumerate(rules):
         for right in rules[i + 1:]:
             if left["scope"] == right["scope"] and (left["old"] in right["old"] or right["old"] in left["old"]):
@@ -408,8 +412,26 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument("--plan", required=True)
         p.add_argument("--out", required=True, help="Separate patch-set directory")
+    p = sub.add_parser("audit", help="Read-only discovery in images, PDFs and supported source text")
+    p.add_argument("--root", required=True)
+    p.add_argument("--changes", required=True)
+    p.add_argument("--out", required=True, help="New audit directory outside the campaign")
+    p.add_argument("--source-map", help="Optional explicit export-to-source JSON map")
+    p.add_argument("--max-pages", type=int, default=5, help="Maximum pages per PDF (1–20, default 5)")
+    p.add_argument("--max-assets", type=int, default=100, help="Maximum assets inspected (1–500)")
+    p.add_argument("--fail-on-findings", action="store_true", help="Exit 1 for old details, uncertainty or uninspected assets")
     args = parser.parse_args(argv)
     try:
+        if args.command == "audit":
+            from campaign_audit import audit
+            root = Path(args.root).resolve(strict=True)
+            if not root.is_dir():
+                raise PatchError("Campaign root must be a directory")
+            report = audit(root, load_rules(read_json(args.changes)), args.out,
+                           read_json(args.source_map) if args.source_map else None,
+                           args.max_pages, args.max_assets)
+            print(f"{report['status']}: {report['old_findings']} old-detail candidates; review {Path(args.out).absolute() / 'audit.html'}")
+            return 1 if args.fail_on_findings and report["needs_attention"] else 0
         if args.command == "plan":
             root = Path(args.root).resolve(strict=True)
             if not root.is_dir():
