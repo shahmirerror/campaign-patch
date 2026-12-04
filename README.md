@@ -6,20 +6,23 @@
 
 A Codex skill and local Python tool for finding stale campaign details and making reviewable
 source revisions. Catch the old offer inside a flattened graphic, even after the caption was
-updated. Highlight the evidence, preserve originals, and say what still needs native-tool work.
+updated. Rebuild supported exports from explicitly mapped current sources, compare before
+and after, and preserve originals.
 
-![Actual audit highlighting the old discount and launch date inside a flattened story graphic](docs/screenshots/audit-stale-story-1280.png)
+![Actual generated review: original story beside separately rebuilt story](docs/screenshots/rebuild-story-1280.png)
 
-*Real local audit of the included synthetic campaign. The mapped SVG already says 25% / June 19;
-its stale PNG still says 20% / June 12. The boxes are report overlays, not edits to the PNG.*
+*Actual local SVG → PNG rebuild of the included synthetic campaign. The original stays
+20% / June 12; the new export says 25% / June 19. Automated checks pass while page-wide OCR
+uncertainty and the need for visual review remain visible.*
 
 ```text
 Use $campaign-patch. We changed the offer from 20% to 25%
 and moved the launch from June 12 to June 19.
-Find the old details across the campaign and preview the supported source edits.
+Find the old details, preview the source edits, and rebuild the supported
+exports using my source map. Show the before/after checks.
 ```
 
-## What 0.2.0 does
+## What 0.3.0 does
 
 | Workflow | Output |
 |---|---|
@@ -29,9 +32,12 @@ Find the old details across the campaign and preview the supported source edits.
 | Connect an export to a source | Display a supplied mapping; never invent provenance |
 | Revise supported sources | Exact edits in text, Markdown, HTML, SVG text and SRT/VTT captions |
 | Verify a patch set | Check planned output bytes; refuse stale plans and overwrite attempts |
+| Rebuild explicitly mapped exports | Static SVG → PNG and HTML → PNG/single-page PDF, separate from originals |
+| Check generated exports | Actual size/page count, requested-field OCR, text bounds, resources and before/after report |
 
-This version does **not** automatically edit PNG/JPEG/PDF exports, open native design projects,
-transcribe finished videos, or publish campaigns. OCR findings are review candidates. A no-match
+This version does not retouch flattened pixels, open native design projects, transcribe
+finished videos, or publish campaigns. Regeneration requires a supported current source and
+explicit map; JPEG and multi-page PDF regeneration are unsupported. OCR findings are review candidates. A no-match
 result is not an approval or proof that an asset is current.
 
 ## Install
@@ -42,16 +48,50 @@ cd campaign-patch
 ```
 
 Copy the **entire** `skills/campaign-patch` folder to `~/.agents/skills/campaign-patch/` for
-personal use, or `<project>/.agents/skills/campaign-patch/` for one project. Keep both scripts,
+personal use, or `<project>/.agents/skills/campaign-patch/` for one project. Keep all scripts,
 the references, metadata and license. Start a new Codex chat and type `$campaign-patch`.
 
 Python 3.10+ is required. The literal editing workflow uses only the standard library.
 Optional image discovery requires **Tesseract with English language data**. PDF discovery
 also requires **Poppler** (`pdfinfo`, `pdftoppm`); `pdftotext` is recommended for encoded text.
-These tools must be on PATH. No hosted OCR, extra API key or Python packages are used by
-the CLI. Codex itself uses your normal account/model access.
+These tools must be on PATH. **Optional export regeneration additionally needs Python
+Playwright and Chromium**, plus Tesseract and Poppler for PDF exports. See the
+[rebuild contract](skills/campaign-patch/references/rebuild.md) for dependencies and
+supported templates. No hosted OCR or extra API key is used. Codex itself uses your normal
+account/model access.
 
-## Demo 1: catch the forgotten export
+## Demo 1: rebuild the forgotten exports
+
+Three real recipes: a story SVG → PNG, landing HTML → PNG, and flyer HTML → PDF.
+The current sources say 25% / June 19; the committed old exports say 20% / June 12.
+The map is explicit, and no arbitrary render commands or external resources are loaded.
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py rebuild-plan --root examples/rebuild --changes examples/sale-changes.json --source-map examples/rebuild-source-map.json --out demo-rebuild-plan
+
+# Read the plan preview, then render the mapped current sources.
+python3 skills/campaign-patch/scripts/campaign_patch.py rebuild --plan demo-rebuild-plan/rebuild-plan.json --out demo-rebuilt
+
+python3 skills/campaign-patch/scripts/campaign_patch.py verify-rebuild --plan demo-rebuild-plan/rebuild-plan.json --out demo-rebuilt
+```
+
+Use `--chromium /path/to/chromium` on `rebuild` to select an existing browser. Open
+`demo-rebuilt/report.html` and inspect `rebuilt/`. All three included exports passed the
+local automated checks. **Visual review remains required**, and OCR-wide uncertainty is
+retained. Clipped/hidden requested text, broken inline images and extra PDF pages produce
+needs-attention results. Font substitution and brand fidelity require human inspection.
+
+![Actual HTML to PNG rebuild in the generated report](docs/screenshots/rebuild-landing.png)
+
+[Portable before/after report](docs/rebuild-demo/report.html) ·
+[Actual generated files](docs/rebuild-demo/rebuilt) ·
+[Limits, statuses and trust model](skills/campaign-patch/references/rebuild.md)
+
+The PDF dimension check is strict: Chromium rounding can fail some paper sizes. The sample
+uses a compatible size; a failed check stays failed. Templates are static and self-contained,
+with scripts, network fetching, CSS imports and web fonts blocked. No build step publishes.
+
+## Demo 2: catch the forgotten export
 
 The seeded sale campaign has current Markdown/SVG sources, a stale PNG/JPEG, a two-page PDF
 containing both versions, and a negative image with an unrelated `120%` figure.
@@ -79,7 +119,7 @@ python3 tests/evaluate_discovery.py --out discovery-eval.json
 [Detailed workflow](docs/WORKFLOWS.md) · [Portable sample report](docs/sale-audit/audit.html) ·
 [Matching and coverage contract](skills/campaign-patch/references/discovery.md)
 
-## Demo 2: revise supported source files
+## Demo 3: revise supported source files
 
 ```sh
 python3 skills/campaign-patch/scripts/campaign_patch.py plan --root examples/summer-launch --changes examples/changes.json --out demo-review
@@ -132,7 +172,8 @@ Tests cover unchanged originals, HTML/subtitle protection, literal boundaries, a
 confidence, OCR boxes, PDF page coverage, missing tools, stale sources, altered plans,
 output integrity and path handling. Actual OCR/PDF integration tests skip explicitly if
 optional executables are missing. The dedicated CI OCR job installs them and runs the
-seeded evaluation. [Validation records](docs/VALIDATION.md).
+seeded evaluation. A renderer job installs optional dependencies for the three-format
+workflow and failure cases. [Validation records](docs/VALIDATION.md).
 
 Screenshots are Chromium captures of actual generated reports and source renders. Optional
 render checks need Playwright and its Chromium browser:
@@ -140,6 +181,7 @@ render checks need Playwright and its Chromium browser:
 ```sh
 python3 tests/check_audit_render.py --audit demo-audit
 python3 tests/check_render.py --review demo-review --delivery demo-delivery
+python3 tests/check_rebuild_render.py --delivery demo-rebuilt
 ```
 
 Use `--chromium /path/to/chromium` for an existing browser. Rebuilding the synthetic media

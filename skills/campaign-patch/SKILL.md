@@ -1,6 +1,6 @@
 ---
 name: campaign-patch
-description: Find outdated campaign details in copy, PNG/JPEG graphics and PDF exports using local OCR and PDF text layers. Highlight old offers and dates, inspect variants, and link supplied source files. Update approved literal text in copy, HTML, SVG and subtitles through a previewed, verified patch set. Use for last-minute sale changes, postponed events and cross-asset revision reviews.
+description: Find outdated campaign offers and dates in copy, PNG/JPEG graphics and PDFs using local OCR. Preview and verify source revisions in text, HTML, SVG and subtitles. Rebuild stale PNG/PDF exports from explicitly mapped current static HTML/SVG sources, with before/after reports and size, OCR and clipping checks. Use for last-minute sale changes, postponed events and cross-asset revision reviews.
 ---
 
 # Campaign Patch
@@ -68,11 +68,28 @@ python3 <skill-dir>/scripts/campaign_patch.py verify --plan <review-folder>/plan
 
 The delivery contains `patched/` with **changed supported files only**, `receipt.json`, and `review.html`. It is not a complete campaign export. Source files remain untouched. A stale or manually edited plan is rejected; regenerate it instead of bypassing the check. Exit 2 means an error or blocked plan, not success.
 
-## 5. Finish the creative review
+## 5. Rebuild supported exports when requested
+
+If re-exporting is authorized and the user supplies explicit source mappings, read
+[references/rebuild.md](references/rebuild.md). Run `rebuild-plan`, inspect its actual
+`rebuild-plan.json` and `preview.html`, then `rebuild` and `verify-rebuild`. Continue within
+existing authorization without another permission prompt. Source files must already contain
+the requested new values. Supported pairs are static SVG → PNG and HTML → PNG/single-page
+PDF. Optional local Playwright/Chromium renders with scripts and resource fetching blocked;
+Tesseract and Poppler check the generated files. Do not invent mappings or arbitrary render
+commands. Preserve original exports; output goes into a new separate folder.
+
+Read each generated before/after pair and failed check. A successful check is still marked
+`REVIEW_REQUIRED`. Report page-wide OCR uncertainty even when the requested fields pass.
+Missing tools, unsupported templates and failed dimensions are explicit limitations, not
+successful re-exports. Native projects, multi-page PDFs, JPEG regeneration and finished video
+still need other tools. Producing revised files never authorizes publishing them.
+
+## 6. Finish the creative review
 
 For changed HTML/SVG, render and visually inspect when an appropriate renderer is available. Check long text, clipping, font substitution and mobile layout. Do not claim a visual pass from a source diff. For captions, verify the changed cue against the edit and listen/watch with the associated video when available; preserved timestamps alone do not prove synchronization or readability.
 
-List native-tool work separately. For a PNG/JPEG or PDF with an old detail, identify the needed source edit or re-export; the audit does not modify the export. PSD, AI, Figma projects and finished video are not inspected by this version. Use an available image/video/design tool only within the user's requested scope; preserve originals and inspect results. Transcription and native-app editing are not included. State which assets were actually inspected and what remains unverified.
+List native-tool work separately. For an unsupported PNG/JPEG or PDF recipe with an old detail, identify the needed source edit or re-export; the audit does not modify the export. PSD, AI, Figma projects and finished video are not inspected by this version. Use an available image/video/design tool only within the user's requested scope; preserve originals and inspect results. Transcription and native-app editing are not included. State which assets were actually inspected and what remains unverified.
 
 Never report an entire campaign as verified just because the patch-set check passed. Entity-split phrases, paraphrases, legal conditions, linked documents, spoken audio and unsupported formats can still carry old details. Explicitly distinguish `unchanged` (no literal editable match) from reviewed-and-current.
 

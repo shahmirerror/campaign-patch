@@ -1,0 +1,16 @@
+{
+  "exports": [
+    {
+      "asset": "story.png",
+      "source": "story.svg"
+    },
+    {
+      "asset": "landing.png",
+      "source": "landing.html"
+    },
+    {
+      "asset": "flyer.pdf",
+      "source": "flyer.html"
+    }
+  ]
+}

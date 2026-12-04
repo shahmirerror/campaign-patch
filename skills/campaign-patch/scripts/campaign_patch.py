@@ -17,7 +17,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SCHEMA = "campaign-patch/1"
 SUPPORTED = {".txt", ".md", ".html", ".htm", ".svg", ".srt", ".vtt"}
 PRUNED = {"node_modules", "__pycache__", "vendor", "dist", "build"}
@@ -420,8 +420,36 @@ def main(argv=None):
     p.add_argument("--max-pages", type=int, default=5, help="Maximum pages per PDF (1–20, default 5)")
     p.add_argument("--max-assets", type=int, default=100, help="Maximum assets inspected (1–500)")
     p.add_argument("--fail-on-findings", action="store_true", help="Exit 1 for old details, uncertainty or uninspected assets")
+    p = sub.add_parser("rebuild-plan", help="Preview regeneration from explicitly mapped, static local sources")
+    p.add_argument("--root", required=True)
+    p.add_argument("--changes", required=True)
+    p.add_argument("--source-map", required=True)
+    p.add_argument("--out", required=True)
+    for name in ("rebuild", "verify-rebuild"):
+        p = sub.add_parser(name)
+        p.add_argument("--plan", required=True)
+        p.add_argument("--out", required=True)
+        if name == "rebuild":
+            p.add_argument("--chromium", help="Optional installed Chromium executable")
     args = parser.parse_args(argv)
     try:
+        if args.command in {"rebuild-plan", "rebuild", "verify-rebuild"}:
+            from campaign_rebuild import write_plan, rebuild, verify_rebuild
+            if args.command == "rebuild-plan":
+                root = Path(args.root).resolve(strict=True)
+                if not root.is_dir():
+                    raise PatchError("Campaign root must be a directory")
+                plan = write_plan(root, load_rules(read_json(args.changes)), read_json(args.source_map), args.out)
+                print(f"{plan['status']}: {len(plan['exports'])} mapped exports; preview {Path(args.out).absolute() / 'preview.html'}")
+                return 2 if plan["errors"] else 0
+            plan = read_json(args.plan)
+            if args.command == "rebuild":
+                result = rebuild(plan, args.out, args.chromium)
+                print(f"{result['status']}: {Path(args.out).absolute() / 'report.html'}; originals untouched")
+                return 0 if result["passed"] else 1
+            result = verify_rebuild(plan, args.out)
+            print(result)
+            return 0 if result == "VERIFIED_REBUILD_BYTES_REVIEW_REQUIRED" else 1
         if args.command == "audit":
             from campaign_audit import audit
             root = Path(args.root).resolve(strict=True)

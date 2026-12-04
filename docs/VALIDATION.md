@@ -1,71 +1,74 @@
-# Validation record — 0.2.0
+# Validation record — 0.3.0
 
-Executed on December 4, 2026 in the selected Linux Cloud environment with Python 3.12.14,
-Tesseract 5.5.0 and local Poppler tools. Exact tool versions and fixture SHA-256 values
-are recorded in [discovery-eval.json](discovery-eval.json).
+Executed December 4, 2026 in Linux Cloud with Python 3.12.14, Chromium 156,
+Tesseract 5.5.0 and Poppler 26.05.0 (pdftotext 25.03.0).
 
-## Tests actually executed
+## Checks actually executed
 
-`python3 -m unittest discover -s tests -v`: **59 tests passed**, including the actual PNG OCR
-and two-page PDF integration tests. No optional integration tests were skipped locally.
+`python3 -m unittest discover -s tests`: **78 tests passed**, no skips locally.
+This includes the 59 existing source/discovery tests and 19 regeneration tests.
+The real renderer integration exercises all three supported pairs, output verification,
+unchanged originals, extra/modified output rejection, clipped text, hidden requested text,
+broken inline raster data and extra PDF pages. Preflight tests cover stale/missing new
+values, inventory drift, altered plans, unsupported pairs, aspect ratios, malformed PNG
+headers, map traversal/duplicates, output placement, active content and external resources.
 
-The 27 existing source-edit tests still pass. New tests cover percent/number-word forms,
-explicit aliases, old/new ambiguity, misleading numbers, confidence, OCR boxes/quoted text,
-native PDF box scaling, source maps, missing tools, timeouts, empty scans, PDF truncation,
-empty/out-of-scope campaigns, protected HTML/subtitle metadata, unchanged originals,
-changed inventory and source drift during audit, report escaping and CLI exit behavior.
+The actual discovery CLI evaluation was rerun: 12/12 seeded asset/page/field/state labels,
+no false-positive or missed labels, unchanged fixture bytes. Two assets retain uncertain
+OCR-wide coverage. See [recorded evaluation](discovery-eval.json); the fixture suite and
+metrics are unchanged from 0.2.0, not an estimate of real-campaign accuracy.
 
-The real PDF demo exposed an OCR miss (`twenty` read as `wenty`). Encoded PDF text is now
-checked separately when pdftotext is available, retaining its distinct method and the
-OCR-wide uncertainty. Native text is not presented as a visual-quality certification.
+## Actual regeneration demo
 
-## Seeded discovery evaluation
+The CLI commands `rebuild-plan`, `rebuild`, and `verify-rebuild` ran against committed
+`examples/rebuild` with `examples/rebuild-source-map.json` and `examples/sale-changes.json`.
 
-`python3 tests/evaluate_discovery.py --out <new-result.json>` ran the actual CLI against a
-fresh copy of the committed sale-change fixtures, without mocked OCR or PDF output.
+| Export | Recipe | Observed result |
+|---|---|---|
+| story.png | SVG → PNG | 540 × 960; both requested new fields recognized; no old candidates |
+| landing.png | HTML → PNG | 1280 × 900; both requested new fields recognized; no old candidates |
+| flyer.pdf | HTML → PDF | One page, 960 × 675.12 pt; both new fields recognized; no old candidates |
 
-| Measure | Observed |
-|---|---|
-| Labeled asset/page/field/state cases | 12 |
-| Expected labels detected | 12 |
-| Unexpected labels | 0 |
-| Missed labeled fields | 0 |
-| Hits on the unrelated 120% negative | 0 |
-| Old-detail candidates | 6 |
-| Assets with uncertain OCR-wide coverage | 2 |
-| Original fixture bytes changed | 0 |
+All three passed the requested automated checks, with zero text-bounds/resource failures.
+`verify-rebuild` returned `VERIFIED_REBUILD_BYTES_REVIEW_REQUIRED`. It checked file hashes,
+report integrity and fresh OCR of actual generated outputs. The integration test compared
+all campaign files before/after and found no byte changes. Page-wide OCR uncertainty
+remains visible in the sample; requested-field recognition does not prove every word.
 
-These are small controlled English fixtures, not a representative client benchmark.
-The metric is a set of asset/page/field/state labels, not an occurrence-level count.
-Correct target labels do not establish that every word on a page was recognized correctly.
+The original colored landing panel exposed an actual OCR miss of a visually legible 25%.
+The dedicated rebuild fixture uses a white panel with an orange border for this controlled
+passing example. The original summer-launch fixture remains unchanged. OCR failures are
+not hidden or converted into passes. Chromium also exposed paper-size rounding drift;
+rendering in integer CSS pixels avoids drift for this sample, while strict size checks
+continue to reject incompatible generated paper sizes.
 
-## Render verification
+`tests/check_rebuild_render.py` rendered the generated report at 1280 and 390 px, verified
+six decoded before/after previews and no horizontal overflow, and captured real screenshots.
+The story pair, landing pair and mobile report were visually inspected for the changed
+25% / June 19 text and gross clipping. The PDF raster is included in the inspected report.
+This is limited fixture inspection, not expert brand or print-production approval.
 
-The actual discovery audit was rendered in Chromium at 1280 px and 390 px. Automated
-checks verified five decoded media previews, eight finding boxes within their page
-coordinate systems, three needs-source-edit assets, two new-value-seen sources, the
-unrelated-number result, and the explicit export-to-source hint. Screenshots of the
-highlighted stale graphic and mobile report were visually inspected.
+Recorded dimensions, coverage and hashes: [rebuild-eval.json](rebuild-eval.json).
 
-The original source-revision demo was rerun with 0.2.0: 14 replacements in six files,
-verified patch set with manual work remaining. Its review and landing page rendered at
-both widths, and its revised SVG text fit within the canvas. Originals were preserved.
+The [portable report](rebuild-demo/report.html), previews, actual generated files and
+[screenshots](screenshots) are committed. Local absolute-path plan/receipt metadata is
+omitted from that portable sample. Reproduce a verifiable receipt with the CLI.
 
-Reproducible checks: `tests/check_audit_render.py` and `tests/check_render.py`.
-Optional Playwright is only needed for these development checks, not the CLI.
-The portable [sample audit](sale-audit/audit.html) includes its preview copies.
+The installable skill ZIP was extracted into a fresh directory and its actual CLI rebuilt
+and verified all three formats successfully. Source editing was also rerun with 0.3.0:
+14 replacements across six files, followed by `VERIFIED_PATCH_SET_WITH_MANUAL_REVIEW`.
 
-## What remains unverified
+## Limits and hosted checks
 
-Real client campaigns, other OCR languages, native design applications, finished video,
-spoken audio and automatic export regeneration have not been evaluated. OCR may miss
-or misread text; native PDF text may be hidden, clipped or inconsistent with its rendering.
-File/page/timeout budgets can leave coverage gaps. Both workflows report their own scope
-and cannot certify that an entire campaign is ready to publish.
+Static, self-contained SVG/HTML only. No native design applications, JPEG regeneration,
+multi-page PDF regeneration, finished video or spoken audio. System fonts can substitute;
+SVG masks, legal context and complete visual fidelity need inspection. PDF rounding may
+fail the strict size check. See the [full contract](../skills/campaign-patch/references/rebuild.md).
+Receipts are unsigned local records, not independent attestations. Verification retains
+render-time DOM diagnostics rather than re-running the browser.
 
-Cross-platform jobs and a dedicated actual-OCR fixture evaluation are configured in
-[GitHub Actions](https://github.com/shahmirerror/campaign-patch/actions/workflows/check.yml).
-The previous hosted run could not start due to GitHub account billing; consult current
-runs for hosted results. No cross-platform success is inferred from this Linux run.
+GitHub Actions now includes a renderer job with actual optional dependencies. Hosted runs
+have been blocked from starting by the account's billing lock; no cross-platform or hosted
+success is inferred from this Linux run. Consult current Actions runs for subsequent status.
 
-[Historical 0.1.0 validation record](VALIDATION-0.1.md).
+Historical records: [0.2.0](VALIDATION-0.2.md) · [0.1.0](VALIDATION-0.1.md).

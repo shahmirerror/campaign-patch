@@ -7,3 +7,7 @@ demo-delivery/
 .campaign-audit-*/
 demo-audit/
 /discovery-eval.json
+demo-rebuild-plan/
+demo-rebuilt/
+.campaign-rebuild-*/
+.campaign-rebuild-plan-*/
