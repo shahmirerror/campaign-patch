@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+Room for your next idea.
+
+2
+00:00:03,000 --> 00:00:06,000
+The collection opens June 12.
+
+3
+00:00:06,000 --> 00:00:09,000
+Save 20% on the opening collection.

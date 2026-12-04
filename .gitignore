@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+demo-review/
+demo-delivery/
+.campaign-patch-*/
+.campaign-review-*/

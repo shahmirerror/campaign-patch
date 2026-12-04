@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <rect width="540" height="960" fill="#f6f2e8"/>
+  <path d="M70 620V350a200 200 0 0 1 400 0v270Z" fill="#e7b486"/>
+  <text x="44" y="80" font-family="sans-serif" font-size="17" font-weight="bold" fill="#213b32">FIELDWORK / SUMMER STUDIO</text>
+  <text x="270" y="320" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#213b32">Room for your</text>
+  <text x="270" y="375" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="#213b32">next idea.</text>
+  <text x="270" y="490" text-anchor="middle" font-family="Georgia,serif" font-size="88" fill="#213b32">20%</text>
+  <text x="270" y="535" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#213b32">off the opening collection</text>
+  <text x="270" y="738" text-anchor="middle" font-family="sans-serif" font-size="25" fill="#213b32">Opening June 12</text>
+  <rect x="90" y="782" width="360" height="65" rx="3" fill="#213b32"/>
+  <text x="270" y="822" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#ffffff">Explore the collection</text>
+</svg>

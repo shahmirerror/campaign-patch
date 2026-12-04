@@ -1,0 +1,7 @@
+{
+  "changes": [
+    {"id": "launch-date", "old": "June 12", "new": "June 19", "expected_matches": 7},
+    {"id": "discount", "old": "20%", "new": "25%", "expected_matches": 6},
+    {"id": "signup-link", "old": "https://example.com/summer-early", "new": "https://example.com/summer-launch", "scope": "url", "expected_matches": 1}
+  ]
+}

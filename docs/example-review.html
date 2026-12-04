@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campaign Patch — revision review</title><style>
+body{font:16px/1.6 system-ui,sans-serif;background:#f4f3ef;color:#17201d;margin:0}main{max-width:1050px;margin:auto;padding:48px 24px}
+header{border-top:8px solid #26634d;padding-top:24px}h1{font-size:clamp(32px,6vw,58px);line-height:1.1;margin:16px 0}
+.label{font:13px monospace;letter-spacing:.1em}table{width:100%;border-collapse:collapse;background:white;margin:20px 0}td,th{text-align:left;border-bottom:1px solid #ddd;padding:12px;overflow-wrap:anywhere}
+article{background:white;padding:20px;margin:20px 0;border:1px solid #ddd}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 monospace}
+.status{display:inline-block;background:#dce9e0;padding:8px 14px;border-radius:4px;font-weight:700}.note{color:#49534d}h2{font-size:23px}footer{border-top:1px solid #bbb;margin-top:32px;padding-top:16px}
+@media(max-width:600px){table,tbody,tr,td{display:block}thead{display:none}tr{padding:12px;border-bottom:1px solid #ccc}td{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;border:0;padding:6px 0}td::before{content:attr(data-label);font-weight:650}.status{font-size:13px}}
+</style></head><body><main><header><div class="label">CAMPAIGN PATCH / 0.1.0</div><h1>One change.<br>Every supported source.</h1>
+<p class="status">READY_WITH_MANUAL_REVIEW</p><p>6 files proposed · 14 replacements · 1 assets need manual review</p>
+<p class="note">Originals are untouched. This is a source-change preview, not a rendered visual or audio approval.</p></header>
+<ul></ul><h2>Requested changes</h2><table><thead><tr><th>Change</th><th>Before</th><th>After</th><th>Matches</th></tr></thead><tbody><tr><td data-label="Change">launch-date</td><td data-label="Before">June 12</td><td data-label="After">June 19</td><td data-label="Matches">7</td></tr><tr><td data-label="Change">discount</td><td data-label="Before">20%</td><td data-label="After">25%</td><td data-label="Matches">6</td></tr><tr><td data-label="Change">signup-link</td><td data-label="Before">https://example.com/summer-early</td><td data-label="After">https://example.com/summer-launch</td><td data-label="Matches">1</td></tr></tbody></table>
+<h2>Proposed source edits</h2><article><h2>captions.srt</h2><pre>--- captions.srt
++++ captions.srt (revised)
+@@ -4,8 +4,8 @@
+
+ 2
+ 00:00:03,000 --&gt; 00:00:06,000
+-The collection opens June 12.
++The collection opens June 19.
+
+ 3
+ 00:00:06,000 --&gt; 00:00:09,000
+-Save 20% on the opening collection.
++Save 25% on the opening collection.
+</pre></article><article><h2>email.txt</h2><pre>--- email.txt
++++ email.txt (revised)
+@@ -1,6 +1,6 @@
+-Subject: Your summer studio starts June 12
++Subject: Your summer studio starts June 19
+
+ Make room for your next good idea.
+-Our summer collection arrives June 12. Save 20% on the opening collection.
++Our summer collection arrives June 19. Save 25% on the opening collection.
+
+ Offer applies to the opening collection only. Terms remain unchanged.
+</pre></article><article><h2>landing.html</h2><pre>--- landing.html
++++ landing.html (revised)
+@@ -25,14 +25,14 @@
+     &lt;div class=&quot;brand&quot;&gt;FIELDWORK / SUMMER STUDIO&lt;/div&gt;
+     &lt;div class=&quot;layout&quot;&gt;
+       &lt;section&gt;
+-        &lt;div class=&quot;tag&quot;&gt;Opening June 12&lt;/div&gt;
++        &lt;div class=&quot;tag&quot;&gt;Opening June 19&lt;/div&gt;
+         &lt;h1&gt;Room for&lt;br&gt;your next idea.&lt;/h1&gt;
+         &lt;p&gt;A considered collection for the things you love to make.&lt;/p&gt;
+-        &lt;a href=&quot;https://example.com/summer-early&quot;&gt;Explore the collection&lt;/a&gt;
++        &lt;a href=&quot;https://example.com/summer-launch&quot;&gt;Explore the collection&lt;/a&gt;
+       &lt;/section&gt;
+       &lt;aside class=&quot;art&quot;&gt;
+         &lt;div class=&quot;tag&quot;&gt;The opening offer&lt;/div&gt;
+-        &lt;div class=&quot;offer&quot;&gt;20%&lt;/div&gt;
++        &lt;div class=&quot;offer&quot;&gt;25%&lt;/div&gt;
+         &lt;p&gt;off the opening collection&lt;/p&gt;
+       &lt;/aside&gt;
+     &lt;/div&gt;
+</pre></article><article><h2>social.md</h2><pre>--- social.md
++++ social.md (revised)
+@@ -2,6 +2,6 @@
+
+ A fresh canvas. A little more room to make.
+
+-The summer collection lands June 12. Opening offer: 20% off.
++The summer collection lands June 19. Opening offer: 25% off.
+
+ Save this post for launch day.
+</pre></article><article><h2>story.svg</h2><pre>--- story.svg
++++ story.svg (revised)
+@@ -4,9 +4,9 @@
+   &lt;text x=&quot;44&quot; y=&quot;80&quot; font-family=&quot;sans-serif&quot; font-size=&quot;17&quot; font-weight=&quot;bold&quot; fill=&quot;#213b32&quot;&gt;FIELDWORK / SUMMER STUDIO&lt;/text&gt;
+   &lt;text x=&quot;270&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia,serif&quot; font-size=&quot;42&quot; fill=&quot;#213b32&quot;&gt;Room for your&lt;/text&gt;
+   &lt;text x=&quot;270&quot; y=&quot;375&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia,serif&quot; font-size=&quot;42&quot; fill=&quot;#213b32&quot;&gt;next idea.&lt;/text&gt;
+-  &lt;text x=&quot;270&quot; y=&quot;490&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia,serif&quot; font-size=&quot;88&quot; fill=&quot;#213b32&quot;&gt;20%&lt;/text&gt;
++  &lt;text x=&quot;270&quot; y=&quot;490&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia,serif&quot; font-size=&quot;88&quot; fill=&quot;#213b32&quot;&gt;25%&lt;/text&gt;
+   &lt;text x=&quot;270&quot; y=&quot;535&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;19&quot; fill=&quot;#213b32&quot;&gt;off the opening collection&lt;/text&gt;
+-  &lt;text x=&quot;270&quot; y=&quot;738&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;25&quot; fill=&quot;#213b32&quot;&gt;Opening June 12&lt;/text&gt;
++  &lt;text x=&quot;270&quot; y=&quot;738&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;25&quot; fill=&quot;#213b32&quot;&gt;Opening June 19&lt;/text&gt;
+   &lt;rect x=&quot;90&quot; y=&quot;782&quot; width=&quot;360&quot; height=&quot;65&quot; rx=&quot;3&quot; fill=&quot;#213b32&quot;/&gt;
+   &lt;text x=&quot;270&quot; y=&quot;822&quot; text-anchor=&quot;middle&quot; font-family=&quot;sans-serif&quot; font-size=&quot;19&quot; fill=&quot;#ffffff&quot;&gt;Explore the collection&lt;/text&gt;
+ &lt;/svg&gt;
+</pre></article><article><h2>voiceover.txt</h2><pre>--- voiceover.txt
++++ voiceover.txt (revised)
+@@ -1,4 +1,4 @@
+ Room for your next idea.
+-The collection opens June 12. Save 20% on the opening collection.
++The collection opens June 19. Save 25% on the opening collection.
+
+ Production note: this is a script, not regenerated or verified spoken audio.
+</pre></article><h2>Coverage inventory</h2><table><thead><tr><th>Asset</th><th>Status</th><th>Reason</th></tr></thead><tbody><tr><td data-label="Asset">captions.srt</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr><tr><td data-label="Asset">email.txt</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr><tr><td data-label="Asset">flattened-story.png</td><td data-label="Status">manual</td><td data-label="Reason">Unsupported format: inspect/edit with its native tool</td></tr><tr><td data-label="Asset">landing.html</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr><tr><td data-label="Asset">social.md</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr><tr><td data-label="Asset">story.svg</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr><tr><td data-label="Asset">voiceover.txt</td><td data-label="Status">changed</td><td data-label="Reason"></td></tr></tbody></table>
+<footer><h2>Review limits</h2><ul><li>Literal, case-sensitive changes only; no paraphrase or date inference.</li><li>HTML entity-spanning phrases and split text nodes may not match.</li><li>No OCR, transcription, binary editing, native design-app editing or publishing.</li><li>Unchanged source text and unsupported assets are not certified free of stale details.</li><li>Output is a patch set containing changed files, not a complete campaign export.</li></ul></footer></main></body></html>
