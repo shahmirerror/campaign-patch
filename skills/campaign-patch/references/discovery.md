@@ -65,8 +65,9 @@ extraction failure falls back to OCR with a warning; it does not invent a result
 
 Both paths must exist inside the campaign and cannot be excluded/symlinked. Duplicate/self
 mappings and path traversal are rejected. Maps are supplied hints, not detected export
-provenance. The tool does not open native projects, regenerate exports or guarantee that the
+provenance. The audit does not open native projects, regenerate exports or guarantee that the
 mapped file produces them. A source may already be current while its export needs rebuilding.
+For separately requested static HTML/SVG regeneration, read [rebuild.md](rebuild.md).
 
 ## Asset states and coverage
 

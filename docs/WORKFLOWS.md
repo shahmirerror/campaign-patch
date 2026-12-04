@@ -1,4 +1,17 @@
-# Sample workflows — 0.2.0
+# Sample workflows — 0.3.0
+
+## Rebuild the exports from current sources
+
+Run the three rebuild commands in README Demo 1. Explicit mappings select `story.svg`
+for `story.png`, `landing.html` for `landing.png`, and `flyer.html` for `flyer.pdf`.
+Current sources already contain 25% / June 19. The CLI writes separate new exports,
+checks their actual dimensions and requested text, and creates a before/after report.
+Inspect the report and actual files; `REVIEW_REQUIRED` remains even when automation passes.
+
+The committed [sample report](rebuild-demo/report.html) shows the actual three-format run.
+For a different campaign, supply its real source mapping and inspect preflight failures.
+Scripts, external resources and native projects are outside the static renderer.
+See [the complete contract](../skills/campaign-patch/references/rebuild.md).
 
 ## The offer changed, but the exports did not
 

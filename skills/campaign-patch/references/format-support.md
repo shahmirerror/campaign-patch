@@ -33,7 +33,7 @@ HTML entities and text split across tags can prevent a phrase match: `June&nbsp;
 
 Hidden files/directories, dependency/generated directories (`node_modules`, `vendor`, `dist`, `build`, `__pycache__`), symlinks, and `.pem`/`.key` files are excluded without reading their content. Keep only campaign assets in the selected source root; this is not a general secret detector.
 
-Every format unsupported for **editing** is listed for manual review by `plan`, including PNG, JPG, GIF, PDF, PSD, AI, MP4, MOV and native editor projects. Use the separate `audit` command for read-only PNG/JPEG/PDF discovery. Neither workflow preserves editability through image conversion or certifies every asset's contents. Empty folders are not deliverables.
+Every format unsupported for **editing** is listed for manual review by `plan`, including PNG, JPG, GIF, PDF, PSD, AI, MP4, MOV and native editor projects. Use the separate `audit` command for read-only PNG/JPEG/PDF discovery. For separately requested static source-linked regeneration, see [rebuild.md](rebuild.md). Neither source editing nor discovery preserves editability through image conversion or certifies every asset's contents. Empty folders are not deliverables.
 
 ## Integrity and statuses
 

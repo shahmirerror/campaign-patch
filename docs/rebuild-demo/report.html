@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campaign Patch rebuild review</title><style>body{margin:0;background:#f4f3ef;color:#17201d;font:16px/1.6 system-ui}main{max-width:1120px;margin:auto;padding:40px 24px}header{border-top:8px solid #26634d;padding-top:24px}h1{font-size:clamp(36px,6vw,66px);line-height:1.1}h2,p,pre{overflow-wrap:anywhere}article{background:white;border:1px solid #d4d9d3;padding:24px;margin:24px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}img{width:100%;height:auto;border:1px solid #ddd;box-sizing:border-box}figcaption{padding:10px 0}pre{white-space:pre-wrap;font:13px/1.5 monospace}@media(max-width:600px){main{padding:24px 16px}article{padding:16px}.pair{grid-template-columns:1fr}}</style><body><main><header><p>CAMPAIGN PATCH / 0.3.0 / SOURCE-LINKED REBUILD</p><h1>The forgotten export.<br>Rebuilt and checked.</h1><p>REBUILD_CHECKS_PASSED_REVIEW_REQUIRED</p><p>3 exports · originals untouched · no publication</p></header><article><h2>flyer.pdf</h2><p>Source: flyer.html · Automated checks passed; visual review required</p><div class="pair"><figure><img src="previews/0001-before.png" alt="Original export"><figcaption>Original export</figcaption></figure><figure><img src="previews/0001-after.png" alt="Rebuilt export"><figcaption>Rebuilt separately</figcaption></figure></div><p>Dimensions match: True · old candidates: 0 · missing new values: []</p><p>Layout findings: 0 · OCR-wide coverage: inspected</p><details><summary>Inspection details</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;dimensions_match&quot;: true,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 1280,
+    &quot;height&quot;: 900,
+    &quot;width_pt&quot;: 960.0,
+    &quot;height_pt&quot;: 675.12,
+    &quot;pages&quot;: 1
+  },
+  &quot;missing_new_values&quot;: [],
+  &quot;old_candidates&quot;: [],
+  &quot;ocr&quot;: {
+    &quot;width&quot;: 1800,
+    &quot;height&quot;: 1266,
+    &quot;preview&quot;: null,
+    &quot;method&quot;: &quot;tesseract-eng-psm11&quot;,
+    &quot;recognized_words&quot;: 37,
+    &quot;low_confidence_words&quot;: 0,
+    &quot;findings&quot;: [
+      {
+        &quot;rule_id&quot;: &quot;launch-date&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;June 12&quot;,
+        &quot;requested_new&quot;: &quot;June 19&quot;,
+        &quot;observed&quot;: &quot;JUNE 19&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 95.73,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          287,
+          241,
+          84,
+          16
+        ]
+      },
+      {
+        &quot;rule_id&quot;: &quot;discount&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;20%&quot;,
+        &quot;requested_new&quot;: &quot;25%&quot;,
+        &quot;observed&quot;: &quot;25%&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 83.51,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          1221,
+          398,
+          197,
+          76
+        ]
+      }
+    ],
+    &quot;coverage&quot;: &quot;inspected&quot;,
+    &quot;coverage_reason&quot;: &quot;OCR completed; no low-score words recorded&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;issues&quot;: [],
+    &quot;issue_count&quot;: 0,
+    &quot;complex_svg_clipping&quot;: false,
+    &quot;blocked_requests&quot;: [],
+    &quot;resource_errors&quot;: []
+  }
+}</pre></details></article><article><h2>landing.png</h2><p>Source: landing.html · Automated checks passed; visual review required</p><div class="pair"><figure><img src="previews/0002-before.png" alt="Original export"><figcaption>Original export</figcaption></figure><figure><img src="previews/0002-after.png" alt="Rebuilt export"><figcaption>Rebuilt separately</figcaption></figure></div><p>Dimensions match: True · old candidates: 0 · missing new values: []</p><p>Layout findings: 0 · OCR-wide coverage: uncertain</p><details><summary>Inspection details</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;dimensions_match&quot;: true,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 1280,
+    &quot;height&quot;: 900,
+    &quot;pages&quot;: 1
+  },
+  &quot;missing_new_values&quot;: [],
+  &quot;old_candidates&quot;: [],
+  &quot;ocr&quot;: {
+    &quot;width&quot;: 1280,
+    &quot;height&quot;: 900,
+    &quot;preview&quot;: null,
+    &quot;method&quot;: &quot;tesseract-eng-psm11&quot;,
+    &quot;recognized_words&quot;: 37,
+    &quot;low_confidence_words&quot;: 2,
+    &quot;findings&quot;: [
+      {
+        &quot;rule_id&quot;: &quot;launch-date&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;June 12&quot;,
+        &quot;requested_new&quot;: &quot;June 19&quot;,
+        &quot;observed&quot;: &quot;JUNE 19&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 96.23,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          204,
+          172,
+          60,
+          11
+        ]
+      },
+      {
+        &quot;rule_id&quot;: &quot;discount&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;20%&quot;,
+        &quot;requested_new&quot;: &quot;25%&quot;,
+        &quot;observed&quot;: &quot;25%&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 96.76,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          868,
+          283,
+          141,
+          55
+        ]
+      }
+    ],
+    &quot;coverage&quot;: &quot;uncertain&quot;,
+    &quot;coverage_reason&quot;: &quot;2 recognized words below the OCR score threshold&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;issues&quot;: [],
+    &quot;issue_count&quot;: 0,
+    &quot;complex_svg_clipping&quot;: false,
+    &quot;blocked_requests&quot;: [],
+    &quot;resource_errors&quot;: []
+  }
+}</pre></details></article><article><h2>story.png</h2><p>Source: story.svg · Automated checks passed; visual review required</p><div class="pair"><figure><img src="previews/0003-before.png" alt="Original export"><figcaption>Original export</figcaption></figure><figure><img src="previews/0003-after.png" alt="Rebuilt export"><figcaption>Rebuilt separately</figcaption></figure></div><p>Dimensions match: True · old candidates: 0 · missing new values: []</p><p>Layout findings: 0 · OCR-wide coverage: uncertain</p><details><summary>Inspection details</summary><pre>{
+  &quot;passed&quot;: true,
+  &quot;dimensions_match&quot;: true,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 540,
+    &quot;height&quot;: 960,
+    &quot;pages&quot;: 1
+  },
+  &quot;missing_new_values&quot;: [],
+  &quot;old_candidates&quot;: [],
+  &quot;ocr&quot;: {
+    &quot;width&quot;: 540,
+    &quot;height&quot;: 960,
+    &quot;preview&quot;: null,
+    &quot;method&quot;: &quot;tesseract-eng-psm11&quot;,
+    &quot;recognized_words&quot;: 17,
+    &quot;low_confidence_words&quot;: 1,
+    &quot;findings&quot;: [
+      {
+        &quot;rule_id&quot;: &quot;discount&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;20%&quot;,
+        &quot;requested_new&quot;: &quot;25%&quot;,
+        &quot;observed&quot;: &quot;25%&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 95.82,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          193,
+          431,
+          155,
+          61
+        ]
+      },
+      {
+        &quot;rule_id&quot;: &quot;launch-date&quot;,
+        &quot;kind&quot;: &quot;new&quot;,
+        &quot;expected_old&quot;: &quot;June 12&quot;,
+        &quot;requested_new&quot;: &quot;June 19&quot;,
+        &quot;observed&quot;: &quot;June 19&quot;,
+        &quot;method&quot;: &quot;literal&quot;,
+        &quot;confidence&quot;: 96.63,
+        &quot;uncertain&quot;: false,
+        &quot;box&quot;: [
+          277,
+          720,
+          87,
+          18
+        ]
+      }
+    ],
+    &quot;coverage&quot;: &quot;uncertain&quot;,
+    &quot;coverage_reason&quot;: &quot;1 recognized words below the OCR score threshold&quot;
+  },
+  &quot;layout&quot;: {
+    &quot;issues&quot;: [],
+    &quot;issue_count&quot;: 0,
+    &quot;complex_svg_clipping&quot;: false,
+    &quot;blocked_requests&quot;: [],
+    &quot;resource_errors&quot;: []
+  }
+}</pre></details></article><footer><h2>Review still required</h2><p>OCR and text bounds are limited checks. Fonts, masks, brand fidelity, all wording and visual quality still need inspection. PDF previews show page 1; any extra generated pages fail the dimension/page-count check. Native design projects and finished video are outside this workflow.</p></footer></main></body></html>

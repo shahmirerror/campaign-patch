@@ -26,3 +26,21 @@ jobs:
           sudo apt-get install -y tesseract-ocr poppler-utils
       - run: python -m unittest discover -s tests -v
       - run: python tests/evaluate_discovery.py --out discovery-eval.json
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local renderer and inspection tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr poppler-utils
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run real rebuild integration tests
+        shell: bash
+        run: |
+          export CAMPAIGN_CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python -m unittest discover -s tests -v

@@ -1,0 +1,65 @@
+{
+  "suite": "mapped-rebuild/1",
+  "date": "2026-12-04",
+  "scope": "Three synthetic English fixtures; requested-field checks do not establish page-wide correctness or visual approval.",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "status": "REBUILD_CHECKS_PASSED_REVIEW_REQUIRED",
+  "verification": "VERIFIED_REBUILD_BYTES_REVIEW_REQUIRED",
+  "fixture_sha256": {
+    "flyer.html": "f2d91003a4a99a3c0baac5f424e99ab64fd52f22c5298bf98f9967c30459d142",
+    "flyer.pdf": "a951ff78a7d450c155365bdf3d35146ba1d15831f026fa43cc73ffa87cd81d64",
+    "landing.html": "f2d91003a4a99a3c0baac5f424e99ab64fd52f22c5298bf98f9967c30459d142",
+    "landing.png": "9885ef9c05a4c24bfc272fc9a68a79be377298bc7bae644e3593a1f96b2d7843",
+    "story.png": "e94f702e2f2a54ed93189af68af8efef99277d3d0640d65cac463617d66c336c",
+    "story.svg": "e78d0725b1cda96ac47f519033bde7768b9e9caf8f23006bc1bc3cc83152a1fe"
+  },
+  "exports": [
+    {
+      "asset": "flyer.pdf",
+      "source": "flyer.html",
+      "passed": true,
+      "dimensions": {
+        "width": 1280,
+        "height": 900,
+        "width_pt": 960.0,
+        "height_pt": 675.12,
+        "pages": 1
+      },
+      "old_candidates": 0,
+      "missing_new_values": [],
+      "ocr_coverage": "inspected",
+      "layout_issues": 0,
+      "output_sha256": "707248a4dbede49560e3021c0cc1c820f99c81ca84a17cc205b3304c98738de8"
+    },
+    {
+      "asset": "landing.png",
+      "source": "landing.html",
+      "passed": true,
+      "dimensions": {
+        "width": 1280,
+        "height": 900,
+        "pages": 1
+      },
+      "old_candidates": 0,
+      "missing_new_values": [],
+      "ocr_coverage": "uncertain",
+      "layout_issues": 0,
+      "output_sha256": "b87eebacb85348562c80850a19c03f7b6b30cca55976f73c69dd2947d52aa2de"
+    },
+    {
+      "asset": "story.png",
+      "source": "story.svg",
+      "passed": true,
+      "dimensions": {
+        "width": 540,
+        "height": 960,
+        "pages": 1
+      },
+      "old_candidates": 0,
+      "missing_new_values": [],
+      "ocr_coverage": "uncertain",
+      "layout_issues": 0,
+      "output_sha256": "758e10662c16c9ba7a4cafce04e6b5579ee2a01e46173346f37f889e9f6d28f7"
+    }
+  ]
+}

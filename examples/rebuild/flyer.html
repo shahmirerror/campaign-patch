@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer Studio — Fieldwork</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f2e8; color: #213b32; font-family: Georgia, serif; }
+    main { max-width: 1080px; margin: auto; padding: 50px 28px; }
+    .brand { font: 700 16px system-ui; letter-spacing: .15em; }
+    .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: 70px 0; }
+    h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1; font-weight: 400; margin: 20px 0; }
+    .tag { font: 13px system-ui; letter-spacing: .14em; text-transform: uppercase; }
+    p { font: 20px/1.6 system-ui; }
+    a { display: inline-block; padding: 16px 24px; background: #213b32; color: #fff; font: 16px system-ui; text-decoration: none; border-radius: 3px; }
+    .art { background: #ffffff; border: 2px solid #e7b486; border-radius: 180px 180px 8px 8px; min-height: 390px; display: grid; place-content: center; text-align: center; padding: 36px; }
+    .offer { font-size: 80px; margin: 0; }
+    .small { font: 14px/1.6 system-ui; }
+    @media (max-width: 650px) { .layout { grid-template-columns: 1fr; padding: 40px 0; } .art { min-height: 280px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">FIELDWORK / SUMMER STUDIO</div>
+    <div class="layout">
+      <section>
+        <div class="tag">Opening June 19</div>
+        <h1>Room for<br>your next idea.</h1>
+        <p>A considered collection for the things you love to make.</p>
+        <a href="https://example.com/summer-early">Explore the collection</a>
+      </section>
+      <aside class="art">
+        <div class="tag">The opening offer</div>
+        <div class="offer">25%</div>
+        <p>off the opening collection</p>
+      </aside>
+    </div>
+    <p class="small">Illustrative campaign. No live promotion or checkout.</p>
+  </main>
+</body>
+</html>
