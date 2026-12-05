@@ -11,3 +11,8 @@ demo-rebuild-plan/
 demo-rebuilt/
 .campaign-rebuild-*/
 .campaign-rebuild-plan-*/
+demo-video-plan/
+demo-video/
+.campaign-video-*/
+.campaign-video-plan-*/
+.hyperframes/

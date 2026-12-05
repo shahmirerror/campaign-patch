@@ -17,7 +17,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 SCHEMA = "campaign-patch/1"
 SUPPORTED = {".txt", ".md", ".html", ".htm", ".svg", ".srt", ".vtt"}
 PRUNED = {"node_modules", "__pycache__", "vendor", "dist", "build"}
@@ -431,8 +431,35 @@ def main(argv=None):
         p.add_argument("--out", required=True)
         if name == "rebuild":
             p.add_argument("--chromium", help="Optional installed Chromium executable")
+    p = sub.add_parser("video-plan", help="Preview literal revisions in a trusted HyperFrames project")
+    p.add_argument("--root", required=True)
+    p.add_argument("--changes", required=True)
+    p.add_argument("--samples", required=True, help="Explicit times and expected change IDs JSON")
+    p.add_argument("--out", required=True)
+    for name in ("video-render", "verify-video"):
+        p = sub.add_parser(name)
+        p.add_argument("--plan", required=True)
+        p.add_argument("--out", required=True)
+        if name == "video-render":
+            p.add_argument("--hyperframes", required=True, help="Explicit installed HyperFrames CLI executable (0.10.15)")
+            p.add_argument("--chromium", help="Optional existing Chromium executable")
     args = parser.parse_args(argv)
     try:
+        if args.command in {"video-plan", "video-render", "verify-video"}:
+            from campaign_video import write_plan, render, verify
+            if args.command == "video-plan":
+                root = Path(args.root).resolve(strict=True)
+                plan = write_plan(root, load_rules(read_json(args.changes)), read_json(args.samples), args.out)
+                print(f"{plan['status']}: {len(plan['edits'])} changed compositions; review {Path(args.out).absolute() / 'review.html'}")
+                return 2 if plan["errors"] else 0
+            plan = read_json(args.plan)
+            if args.command == "video-render":
+                result = render(plan, args.out, args.hyperframes, args.chromium)
+                print(f"{result['status']}: {Path(args.out).absolute() / 'report.html'}; originals untouched")
+                return 0 if result["passed"] else 1
+            status = verify(plan, args.out)
+            print(status)
+            return 0 if status == "VERIFIED_VIDEO_BYTES_REVIEW_REQUIRED" else 1
         if args.command in {"rebuild-plan", "rebuild", "verify-rebuild"}:
             from campaign_rebuild import write_plan, rebuild, verify_rebuild
             if args.command == "rebuild-plan":

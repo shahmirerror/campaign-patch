@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campaign Patch video review</title><style>body{margin:0;background:#f4f3ef;color:#17201d;font:16px/1.6 system-ui}main{max-width:1120px;margin:auto;padding:32px 24px}h1{font-size:clamp(36px,6vw,64px);line-height:1.1}p{overflow-wrap:anywhere}article{background:white;border:1px solid #ddd;padding:20px;margin:24px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}img,video{width:100%;height:auto}@media(max-width:600px){.pair{grid-template-columns:1fr}main{padding:24px 16px}}</style><body><main><p>CAMPAIGN PATCH / 0.4.0 / HYPERFRAMES</p><h1>New campaign details.<br>Same source timeline.</h1><p>VIDEO_CHECKS_PASSED_REVIEW_REQUIRED</p><p>Rendered with HyperFrames 0.10.15. Originals untouched. No publication.</p><div class="pair"><div><h2>Original render</h2><video controls preload="metadata" poster="frames/0001-before.png" src="original.mp4"></video></div><div><h2>Revised render</h2><video controls preload="metadata" poster="frames/0001-after.png" src="revised.mp4"></video></div></div><p>Geometry, fps, duration and audio stream count match: True</p><article><h2>1.5 seconds</h2><p>Requested sample checks passed; visual review required</p><div class="pair"><figure><img src="frames/0001-before.png" alt="Original video frame"><figcaption>Original rendered project</figcaption></figure><figure><img src="frames/0001-after.png" alt="Revised video frame"><figcaption>Revised rendered project</figcaption></figure></div><p>Expected fields: [&#x27;discount&#x27;] · missing: [] · old candidates: 0 · OCR coverage: inspected</p></article><article><h2>4.5 seconds</h2><p>Requested sample checks passed; visual review required</p><div class="pair"><figure><img src="frames/0002-before.png" alt="Original video frame"><figcaption>Original rendered project</figcaption></figure><figure><img src="frames/0002-after.png" alt="Revised video frame"><figcaption>Revised rendered project</figcaption></figure></div><p>Expected fields: [&#x27;launch-date&#x27;] · missing: [] · old candidates: 0 · OCR coverage: inspected</p></article><h2>Review the whole video</h2><p>Only 2 explicitly selected times were checked with OCR. These samples cannot establish that every frame is current. Watch both videos for clipping, motion, transitions and audio. Narration is not transcribed or revised. HyperFrames checks are retained from rendering; verification does not independently rerun them.</p><details><summary>HyperFrames checks and output metadata</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{
+  &quot;original&quot;: {
+    &quot;ok&quot;: true,
+    &quot;strict&quot;: false,
+    &quot;browserSkipped&quot;: false,
+    &quot;lint&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;filesScanned&quot;: 3
+    },
+    &quot;runtime&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: []
+    },
+    &quot;layout&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;duration&quot;: 6,
+      &quot;samples&quot;: [
+        0.333,
+        1,
+        1.667,
+        2.333,
+        3,
+        3.667,
+        4.333,
+        5,
+        5.667
+      ],
+      &quot;transitionSamples&quot;: [],
+      &quot;transitionSamplesDropped&quot;: 0,
+      &quot;tolerance&quot;: 2,
+      &quot;totalIssueCount&quot;: 0,
+      &quot;truncated&quot;: false,
+      &quot;faceCheck&quot;: {
+        &quot;ran&quot;: true,
+        &quot;candidates&quot;: 0,
+        &quot;faces&quot;: 0
+      }
+    },
+    &quot;motion&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;enabled&quot;: false,
+      &quot;samples&quot;: 0
+    },
+    &quot;contrast&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;enabled&quot;: true,
+      &quot;samples&quot;: [
+        0.333,
+        1.667,
+        3,
+        4.333,
+        5.667
+      ],
+      &quot;checked&quot;: 4,
+      &quot;passed&quot;: 4
+    },
+    &quot;craft&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 1,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [
+        {
+          &quot;code&quot;: &quot;first_frame_empty&quot;,
+          &quot;severity&quot;: &quot;warning&quot;,
+          &quot;message&quot;: &quot;Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.&quot;,
+          &quot;selector&quot;: &quot;[data-composition-id]&quot;,
+          &quot;dataAttributes&quot;: {},
+          &quot;sourceFile&quot;: &quot;index.html&quot;,
+          &quot;bbox&quot;: {
+            &quot;x&quot;: 0,
+            &quot;y&quot;: 0,
+            &quot;width&quot;: 0,
+            &quot;height&quot;: 0
+          },
+          &quot;time&quot;: 0
+        }
+      ],
+      &quot;enabled&quot;: true,
+      &quot;step&quot;: 0.125,
+      &quot;samples&quot;: 48
+    },
+    &quot;audio&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 1,
+      &quot;findings&quot;: [
+        {
+          &quot;code&quot;: &quot;audio_none&quot;,
+          &quot;severity&quot;: &quot;info&quot;,
+          &quot;message&quot;: &quot;The film has no sound: no clip in it plays audio.&quot;,
+          &quot;selector&quot;: &quot;[data-composition-id]&quot;,
+          &quot;dataAttributes&quot;: {},
+          &quot;sourceFile&quot;: &quot;index.html&quot;,
+          &quot;bbox&quot;: {
+            &quot;x&quot;: 0,
+            &quot;y&quot;: 0,
+            &quot;width&quot;: 0,
+            &quot;height&quot;: 0
+          },
+          &quot;time&quot;: 0
+        }
+      ]
+    },
+    &quot;hdr&quot;: {
+      &quot;autoPromotion&quot;: null,
+      &quot;inspection&quot;: &quot;available&quot;
+    },
+    &quot;snapshots&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;files&quot;: [],
+      &quot;times&quot;: [],
+      &quot;findingFiles&quot;: []
+    },
+    &quot;saved&quot;: {
+      &quot;id&quot;: &quot;69c8bae6-24ce-460d-81d2-377eba676d63&quot;,
+      &quot;revision&quot;: null,
+      &quot;report&quot;: &quot;original-project/.hyperframes/artifacts/checks/69c8bae6-24ce-460d-81d2-377eba676d63.json&quot;,
+      &quot;attribution&quot;: &quot;unversioned&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;version&quot;: &quot;0.10.15&quot;,
+      &quot;updateAvailable&quot;: false
+    }
+  },
+  &quot;revised&quot;: {
+    &quot;ok&quot;: true,
+    &quot;strict&quot;: false,
+    &quot;browserSkipped&quot;: false,
+    &quot;lint&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;filesScanned&quot;: 3
+    },
+    &quot;runtime&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: []
+    },
+    &quot;layout&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;duration&quot;: 6,
+      &quot;samples&quot;: [
+        0.333,
+        1,
+        1.667,
+        2.333,
+        3,
+        3.667,
+        4.333,
+        5,
+        5.667
+      ],
+      &quot;transitionSamples&quot;: [],
+      &quot;transitionSamplesDropped&quot;: 0,
+      &quot;tolerance&quot;: 2,
+      &quot;totalIssueCount&quot;: 0,
+      &quot;truncated&quot;: false,
+      &quot;faceCheck&quot;: {
+        &quot;ran&quot;: true,
+        &quot;candidates&quot;: 0,
+        &quot;faces&quot;: 0
+      }
+    },
+    &quot;motion&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;enabled&quot;: false,
+      &quot;samples&quot;: 0
+    },
+    &quot;contrast&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [],
+      &quot;enabled&quot;: true,
+      &quot;samples&quot;: [
+        0.333,
+        1.667,
+        3,
+        4.333,
+        5.667
+      ],
+      &quot;checked&quot;: 4,
+      &quot;passed&quot;: 4
+    },
+    &quot;craft&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 1,
+      &quot;infoCount&quot;: 0,
+      &quot;findings&quot;: [
+        {
+          &quot;code&quot;: &quot;first_frame_empty&quot;,
+          &quot;severity&quot;: &quot;warning&quot;,
+          &quot;message&quot;: &quot;Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.&quot;,
+          &quot;selector&quot;: &quot;[data-composition-id]&quot;,
+          &quot;dataAttributes&quot;: {},
+          &quot;sourceFile&quot;: &quot;index.html&quot;,
+          &quot;bbox&quot;: {
+            &quot;x&quot;: 0,
+            &quot;y&quot;: 0,
+            &quot;width&quot;: 0,
+            &quot;height&quot;: 0
+          },
+          &quot;time&quot;: 0
+        }
+      ],
+      &quot;enabled&quot;: true,
+      &quot;step&quot;: 0.125,
+      &quot;samples&quot;: 48
+    },
+    &quot;audio&quot;: {
+      &quot;ok&quot;: true,
+      &quot;errorCount&quot;: 0,
+      &quot;warningCount&quot;: 0,
+      &quot;infoCount&quot;: 1,
+      &quot;findings&quot;: [
+        {
+          &quot;code&quot;: &quot;audio_none&quot;,
+          &quot;severity&quot;: &quot;info&quot;,
+          &quot;message&quot;: &quot;The film has no sound: no clip in it plays audio.&quot;,
+          &quot;selector&quot;: &quot;[data-composition-id]&quot;,
+          &quot;dataAttributes&quot;: {},
+          &quot;sourceFile&quot;: &quot;index.html&quot;,
+          &quot;bbox&quot;: {
+            &quot;x&quot;: 0,
+            &quot;y&quot;: 0,
+            &quot;width&quot;: 0,
+            &quot;height&quot;: 0
+          },
+          &quot;time&quot;: 0
+        }
+      ]
+    },
+    &quot;hdr&quot;: {
+      &quot;autoPromotion&quot;: null,
+      &quot;inspection&quot;: &quot;available&quot;
+    },
+    &quot;snapshots&quot;: {
+      &quot;enabled&quot;: false,
+      &quot;files&quot;: [],
+      &quot;times&quot;: [],
+      &quot;findingFiles&quot;: []
+    },
+    &quot;saved&quot;: {
+      &quot;id&quot;: &quot;6fbcc9e5-2a25-4895-97eb-db91877d7bbb&quot;,
+      &quot;revision&quot;: null,
+      &quot;report&quot;: &quot;revised-project/.hyperframes/artifacts/checks/6fbcc9e5-2a25-4895-97eb-db91877d7bbb.json&quot;,
+      &quot;attribution&quot;: &quot;unversioned&quot;
+    },
+    &quot;_meta&quot;: {
+      &quot;version&quot;: &quot;0.10.15&quot;,
+      &quot;updateAvailable&quot;: false
+    }
+  }
+}
+{&#x27;original&#x27;: {&#x27;width&#x27;: 640, &#x27;height&#x27;: 360, &#x27;fps&#x27;: 30.0, &#x27;duration&#x27;: 6.0, &#x27;audio_streams&#x27;: 0}, &#x27;revised&#x27;: {&#x27;width&#x27;: 640, &#x27;height&#x27;: 360, &#x27;fps&#x27;: 30.0, &#x27;duration&#x27;: 6.0, &#x27;audio_streams&#x27;: 0}}</pre></details></main></body></html>
