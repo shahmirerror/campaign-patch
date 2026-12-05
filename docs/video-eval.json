@@ -1,0 +1,65 @@
+{
+  "suite": "hyperframes-revision/1",
+  "date": "2026-12-05",
+  "scope": "Six-second silent synthetic project. Two selected OCR samples do not establish every-frame correctness or audio quality.",
+  "hyperframes_version": "0.10.15",
+  "status": "VIDEO_CHECKS_PASSED_REVIEW_REQUIRED",
+  "verification": "VERIFIED_VIDEO_BYTES_REVIEW_REQUIRED",
+  "source_replacements": 4,
+  "changed_compositions": 3,
+  "scripts_styles_timing_and_ids_unchanged": true,
+  "originals_unchanged": true,
+  "fixture_sha256": {
+    "compositions/date.html": "0095e298c985da9eea0156c1482ecbafcc6160586ca848fa7aa3c33b2f441b67",
+    "compositions/offer.html": "2f24a958ccf1d46172afb697a11f14c68a828758dab39ff7e6b13dd3c7584f52",
+    "index.html": "e6be1bb27ac5a30e2594b0dfecc151c071b129d65a3e4389d655b497a2fb9854"
+  },
+  "output_metadata": {
+    "original": {
+      "width": 640,
+      "height": 360,
+      "fps": 30.0,
+      "duration": 6.0,
+      "audio_streams": 0
+    },
+    "revised": {
+      "width": 640,
+      "height": 360,
+      "fps": 30.0,
+      "duration": 6.0,
+      "audio_streams": 0
+    }
+  },
+  "outputs_sha256": {
+    "original.mp4": "5c1533ee8e6e2e2e1c33e158b726bb0bbf539f969154e1434c159f72aca6b16a",
+    "revised.mp4": "500873725736246fd11016d5f0c29d052974d50ae1fec6058070954be392ba1d"
+  },
+  "samples": [
+    {
+      "at": 1.5,
+      "expected_rules": [
+        "discount"
+      ],
+      "passed": true,
+      "missing_new_values": [],
+      "old_candidates": 0,
+      "ocr_coverage": "inspected",
+      "observed_new": [
+        "25%"
+      ]
+    },
+    {
+      "at": 4.5,
+      "expected_rules": [
+        "launch-date"
+      ],
+      "passed": true,
+      "missing_new_values": [],
+      "old_candidates": 0,
+      "ocr_coverage": "inspected",
+      "observed_new": [
+        "June 19"
+      ]
+    }
+  ]
+}

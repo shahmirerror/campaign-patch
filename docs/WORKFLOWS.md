@@ -1,8 +1,24 @@
-# Sample workflows — 0.3.0
+# Sample workflows — 0.4.0
+
+## The video still has last week's offer
+
+Use README Demo 1 with the existing HyperFrames launch project. Its opening offer is a
+declared string variable, per-mount override and fallback; all three must be revised.
+The second scene has the old launch date in its template text. `video-plan` previews four
+source replacements across three mounted files, preserving scripts, CSS and timing.
+
+`video-render` checks/renders both source snapshots with an explicitly selected local
+HyperFrames 0.10.15, then decodes actual MP4 frames at 1.5s and 4.5s. `verify-video` checks
+integrity, actual metadata and freshly decoded frames. Inspect the report and watch both
+videos. The demo is silent; spoken offers in real projects are not transcribed or revised.
+Use only trusted projects: this workflow executes JavaScript and can load dependencies.
+
+[Actual video/frame report](video-demo/report.html) ·
+[Contract](../skills/campaign-patch/references/hyperframes.md).
 
 ## Rebuild the exports from current sources
 
-Run the three rebuild commands in README Demo 1. Explicit mappings select `story.svg`
+Run the three rebuild commands in README Demo 2. Explicit mappings select `story.svg`
 for `story.png`, `landing.html` for `landing.png`, and `flyer.html` for `flyer.pdf`.
 Current sources already contain 25% / June 19. The CLI writes separate new exports,
 checks their actual dimensions and requested text, and creates a before/after report.

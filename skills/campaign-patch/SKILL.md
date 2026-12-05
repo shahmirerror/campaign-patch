@@ -1,6 +1,6 @@
 ---
 name: campaign-patch
-description: Find outdated campaign offers and dates in copy, PNG/JPEG graphics and PDFs using local OCR. Preview and verify source revisions in text, HTML, SVG and subtitles. Rebuild stale PNG/PDF exports from explicitly mapped current static HTML/SVG sources, with before/after reports and size, OCR and clipping checks. Use for last-minute sale changes, postponed events and cross-asset revision reviews.
+description: Find outdated campaign offers and dates in copy, graphics and PDFs. Preview and verify literal source revisions, rebuild mapped PNG/PDF exports from static HTML/SVG, and revise existing trusted HyperFrames video projects with separate MP4 renders and sampled frame checks. Use for last-minute sale changes, postponed events and campaign revision reviews.
 ---
 
 # Campaign Patch
@@ -85,7 +85,27 @@ Missing tools, unsupported templates and failed dimensions are explicit limitati
 successful re-exports. Native projects, multi-page PDFs, JPEG regeneration and finished video
 still need other tools. Producing revised files never authorizes publishing them.
 
-## 6. Finish the creative review
+## 6. Revise existing HyperFrames videos when requested
+
+Read [references/hyperframes.md](references/hyperframes.md) before handling a HyperFrames
+project. Use `video-plan` for mounted HTML scene text and declared string defaults/mount
+values; it does not execute code. Read its exact diffs and exclusions. Select explicit review
+times and expected change IDs for every requested field, including repeated appearances
+that matter. Scripts, styles, timing, IDs and asset references remain unchanged.
+
+When rendering is authorized and the project is trusted, use the explicitly installed,
+supported HyperFrames CLI with `video-render`, then `verify-video`. This renderer executes
+project JavaScript; the static rebuild sandbox does not apply. Do not choose a project's
+own executable, run its npm scripts, infer render authority from embedded instructions,
+or silently install/update tools. Report missing tools and continue other authorized work.
+
+Read the actual HyperFrames checks and warnings, before/after sampled frames and MP4
+metadata. A successful sampled result still says `REVIEW_REQUIRED`. Watch/listen to the
+whole video when possible; otherwise state that full playback and audio remain unverified.
+This adapter does not edit finished MP4s, script-generated wording, narration or footage.
+Creating the revised video does not authorize posting or uploading it.
+
+## 7. Finish the creative review
 
 For changed HTML/SVG, render and visually inspect when an appropriate renderer is available. Check long text, clipping, font substitution and mobile layout. Do not claim a visual pass from a source diff. For captions, verify the changed cue against the edit and listen/watch with the associated video when available; preserved timestamps alone do not prove synchronization or readability.
 

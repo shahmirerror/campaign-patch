@@ -22,7 +22,7 @@ Find the old details, preview the source edits, and rebuild the supported
 exports using my source map. Show the before/after checks.
 ```
 
-## What 0.3.0 does
+## What 0.4.0 does
 
 | Workflow | Output |
 |---|---|
@@ -34,6 +34,8 @@ exports using my source map. Show the before/after checks.
 | Verify a patch set | Check planned output bytes; refuse stale plans and overwrite attempts |
 | Rebuild explicitly mapped exports | Static SVG → PNG and HTML → PNG/single-page PDF, separate from originals |
 | Check generated exports | Actual size/page count, requested-field OCR, text bounds, resources and before/after report |
+| Revise HyperFrames video sources | Exact mounted-scene text and declared string variables; separate original/revised MP4s |
+| Check selected video moments | Explicit timestamps, fresh decoded-frame OCR, actual geometry/fps/duration and source integrity |
 
 This version does not retouch flattened pixels, open native design projects, transcribe
 finished videos, or publish campaigns. Regeneration requires a supported current source and
@@ -57,10 +59,40 @@ also requires **Poppler** (`pdfinfo`, `pdftoppm`); `pdftotext` is recommended fo
 These tools must be on PATH. **Optional export regeneration additionally needs Python
 Playwright and Chromium**, plus Tesseract and Poppler for PDF exports. See the
 [rebuild contract](skills/campaign-patch/references/rebuild.md) for dependencies and
-supported templates. No hosted OCR or extra API key is used. Codex itself uses your normal
-account/model access.
+supported templates. Optional HyperFrames video revisions need an explicitly installed
+**HyperFrames 0.10.15**, Node.js 22.19+, Chromium, FFmpeg/ffprobe and Tesseract. This adapter
+executes trusted project JavaScript and has been render-tested on Linux; it does not use the
+static renderer's sandbox. [Setup and video contract](skills/campaign-patch/references/hyperframes.md).
+No hosted OCR or extra API key is used. Codex itself uses your normal account/model access.
 
-## Demo 1: rebuild the forgotten exports
+## Demo 1: revise the campaign video source
+
+The six-second, two-scene HyperFrames project in `examples/hyperframes-launch` has the old
+20% offer and June 12 launch. The offer is bound to a declared string variable with a mount
+override and fallback text. The revision updates all three source occurrences plus the date,
+preserving scripts, styles, clip timing and asset references.
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py video-plan --root examples/hyperframes-launch --changes examples/sale-changes.json --samples examples/video-samples.json --out demo-video-plan
+
+# Inspect the source diffs. Render only trusted projects with an explicitly installed CLI.
+python3 skills/campaign-patch/scripts/campaign_patch.py video-render --plan demo-video-plan/video-plan.json --out demo-video --hyperframes /absolute/path/to/video-tools/node_modules/.bin/hyperframes
+
+python3 skills/campaign-patch/scripts/campaign_patch.py verify-video --plan demo-video-plan/video-plan.json --out demo-video
+```
+
+Add `--chromium /path/to/chromium` to select an existing browser. The delivery contains both
+MP4s, the revised source project, frame pairs, renderer logs and a review report. The sample
+expects the offer at **1.5s** and date at **4.5s**. These are selected checks, not proof that
+every frame is current. Watch the full videos for text, motion, transitions and audio.
+Narration, script-generated text and finished-video retouching are outside this adapter.
+
+![Actual decoded MP4 frame comparison at 1.5 seconds](docs/screenshots/video-offer-1280.png)
+
+[Actual before/after sample](docs/video-demo/report.html) ·
+[Video limits and trust model](skills/campaign-patch/references/hyperframes.md)
+
+## Demo 2: rebuild the forgotten exports
 
 Three real recipes: a story SVG → PNG, landing HTML → PNG, and flyer HTML → PDF.
 The current sources say 25% / June 19; the committed old exports say 20% / June 12.
@@ -91,7 +123,7 @@ The PDF dimension check is strict: Chromium rounding can fail some paper sizes. 
 uses a compatible size; a failed check stays failed. Templates are static and self-contained,
 with scripts, network fetching, CSS imports and web fonts blocked. No build step publishes.
 
-## Demo 2: catch the forgotten export
+## Demo 3: catch the forgotten export
 
 The seeded sale campaign has current Markdown/SVG sources, a stale PNG/JPEG, a two-page PDF
 containing both versions, and a negative image with an unrelated `120%` figure.
@@ -119,7 +151,7 @@ python3 tests/evaluate_discovery.py --out discovery-eval.json
 [Detailed workflow](docs/WORKFLOWS.md) · [Portable sample report](docs/sale-audit/audit.html) ·
 [Matching and coverage contract](skills/campaign-patch/references/discovery.md)
 
-## Demo 3: revise supported source files
+## Demo 4: revise supported source files
 
 ```sh
 python3 skills/campaign-patch/scripts/campaign_patch.py plan --root examples/summer-launch --changes examples/changes.json --out demo-review
@@ -182,6 +214,7 @@ render checks need Playwright and its Chromium browser:
 python3 tests/check_audit_render.py --audit demo-audit
 python3 tests/check_render.py --review demo-review --delivery demo-delivery
 python3 tests/check_rebuild_render.py --delivery demo-rebuilt
+python3 tests/check_video_render.py --delivery demo-video
 ```
 
 Use `--chromium /path/to/chromium` for an existing browser. Rebuilding the synthetic media

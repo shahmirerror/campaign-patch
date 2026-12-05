@@ -1,4 +1,4 @@
 interface:
   display_name: "Campaign Patch"
-  short_description: "Find stale details, revise sources, rebuild mapped exports"
-  default_prompt: "Use $campaign-patch to find outdated campaign details, preview and verify source edits, and rebuild supported exports from my explicit source map with before/after checks."
+  short_description: "Revise campaign copy, exports and HyperFrames video sources"
+  default_prompt: "Use $campaign-patch to find stale campaign details, preview supported source changes, rebuild mapped exports, and revise my trusted HyperFrames project with separate video renders and explicit sampled checks."

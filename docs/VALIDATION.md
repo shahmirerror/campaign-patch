@@ -1,74 +1,90 @@
-# Validation record — 0.3.0
+# Validation record — 0.4.0
 
-Executed December 4, 2026 in Linux Cloud with Python 3.12.14, Chromium 156,
-Tesseract 5.5.0 and Poppler 26.05.0 (pdftotext 25.03.0).
+Executed December 5, 2026 in Linux Cloud, Python 3.12.14, Node.js 24.22.3,
+HyperFrames 0.10.15, Chromium 156, local FFmpeg/ffprobe and Tesseract 5.5.0.
 
-## Checks actually executed
+## Tests actually executed
 
-`python3 -m unittest discover -s tests`: **78 tests passed**, no skips locally.
-This includes the 59 existing source/discovery tests and 19 regeneration tests.
-The real renderer integration exercises all three supported pairs, output verification,
-unchanged originals, extra/modified output rejection, clipped text, hidden requested text,
-broken inline raster data and extra PDF pages. Preflight tests cover stale/missing new
-values, inventory drift, altered plans, unsupported pairs, aspect ratios, malformed PNG
-headers, map traversal/duplicates, output placement, active content and external resources.
+The full suite with `CAMPAIGN_HYPERFRAMES` pointing to an explicitly installed 0.10.15
+CLI: **100 tests passed, no skips**, in 119.130 seconds. This includes the 78 existing
+source/discovery/static-rebuild tests and 22 HyperFrames tests, with real rendering,
+MP4 decoding, OCR and fresh video verification. The final attribute-parser guard was
+also rerun with its focused tests; it produces a byte-identical demo plan and render inputs.
 
-The actual discovery CLI evaluation was rerun: 12/12 seeded asset/page/field/state labels,
-no false-positive or missed labels, unchanged fixture bytes. Two assets retain uncertain
-OCR-wide coverage. See [recorded evaluation](discovery-eval.json); the fixture suite and
-metrics are unchanged from 0.2.0, not an estimate of real-campaign accuracy.
+Video coverage includes template text, declared defaults, per-mount string values, fallbacks,
+protected scripts/styles/timing/attributes, HTML escaping, aliases remaining discovery-only,
+malformed JSON, missing matches/counts, unused HTML, source/asset drift, edited plans,
+mount traversal/missing/external paths, invalid samples and incomplete field coverage,
+size/time/fps budgets, output placement, missing tools, unedited binary assets, and refusal
+of skipped/incomplete HyperFrames browser checks. Actual integration checks demonstrate
+unchanged original bytes, correct new values at selected times, a missing-value result at
+the invisible entrance frame, and rejection of extra or modified output files.
 
-## Actual regeneration demo
+## Actual video workflow
 
-The CLI commands `rebuild-plan`, `rebuild`, and `verify-rebuild` ran against committed
-`examples/rebuild` with `examples/rebuild-source-map.json` and `examples/sale-changes.json`.
+The fixture is an existing six-second, two-scene HyperFrames project. The offer is a
+bound variable with a declared default, per-mount override and text fallback. The date is
+scene-template text. The plan performs four literal source replacements across three
+mounted HTML files. Scripts, styles, clip timing, dimensions and IDs were compared against
+the delivered revised project and remain unchanged.
 
-| Export | Recipe | Observed result |
-|---|---|---|
-| story.png | SVG → PNG | 540 × 960; both requested new fields recognized; no old candidates |
-| landing.png | HTML → PNG | 1280 × 900; both requested new fields recognized; no old candidates |
-| flyer.pdf | HTML → PDF | One page, 960 × 675.12 pt; both new fields recognized; no old candidates |
+| Measure | Observed |
+|---|---|
+| Original and revised dimensions | 640 × 360 |
+| Frame rate | 30 fps |
+| Duration | 6.0 seconds each |
+| Audio streams | 0 each (silent fixture) |
+| 1.5s requested-field OCR | 25%, no recognized old candidate |
+| 4.5s requested-field OCR | June 19, no recognized old candidate |
+| Sample-wide OCR coverage | Inspected for both samples |
+| Fresh verification | VERIFIED_VIDEO_BYTES_REVIEW_REQUIRED |
+| Original project bytes changed | 0 |
 
-All three passed the requested automated checks, with zero text-bounds/resource failures.
-`verify-rebuild` returned `VERIFIED_REBUILD_BYTES_REVIEW_REQUIRED`. It checked file hashes,
-report integrity and fresh OCR of actual generated outputs. The integration test compared
-all campaign files before/after and found no byte changes. Page-wide OCR uncertainty
-remains visible in the sample; requested-field recognition does not prove every word.
+The actual adapter runs HyperFrames checks and local strict renders in temporary project
+copies, then ships the clean revised project and separate MP4s. Source defaults and mount
+values are revised together so runtime variable application does not restore the old offer.
+A preliminary plain-text project also ran through the actual `video-plan`, `video-render`
+and `verify-video` CLI commands successfully. The final variable-based fixture was exercised
+by the integration test calling the same adapter functions.
 
-The original colored landing panel exposed an actual OCR miss of a visually legible 25%.
-The dedicated rebuild fixture uses a white panel with an orange border for this controlled
-passing example. The original summer-launch fixture remains unchanged. OCR failures are
-not hidden or converted into passes. Chromium also exposed paper-size rounding drift;
-rendering in integer CSS pixels avoids drift for this sample, while strict size checks
-continue to reject incompatible generated paper sizes.
+The initial automatic GPU capture path stalled in this Cloud environment. Conservative
+software/low-memory capture with bounded protocol/readiness timeouts completed the actual
+renders. The adapter retains those settings and does not queue behind another account
+render. This is a tested environment workaround, not a general performance claim.
 
-`tests/check_rebuild_render.py` rendered the generated report at 1280 and 390 px, verified
-six decoded before/after previews and no horizontal overflow, and captured real screenshots.
-The story pair, landing pair and mobile report were visually inspected for the changed
-25% / June 19 text and gross clipping. The PDF raster is included in the inspected report.
-This is limited fixture inspection, not expert brand or print-production approval.
+Dimensions, hashes, sample findings and scope: [video-eval.json](video-eval.json).
+The portable [video report](video-demo/report.html) includes actual MP4s, decoded frame pairs
+and the revised source project. Local receipts/renderer logs are omitted from that public
+sample; reproduce a verifiable receipt with the documented CLI commands.
 
-Recorded dimensions, coverage and hashes: [rebuild-eval.json](rebuild-eval.json).
+## Playback and visual evidence
 
-The [portable report](rebuild-demo/report.html), previews, actual generated files and
-[screenshots](screenshots) are committed. Local absolute-path plan/receipt metadata is
-omitted from that portable sample. Reproduce a verifiable receipt with the CLI.
+`tests/check_video_render.py` ran at 1280 and 390 px. Both actual MP4s decoded with six-second
+metadata and 640 × 360 geometry. Both played to the end in Chromium, presenting at least
+170 frames each; four sampled preview images decoded, with no horizontal report overflow.
+Screenshots capture the actual players and original/revised offer/date frame pairs.
 
-The installable skill ZIP was extracted into a fresh directory and its actual CLI rebuilt
-and verified all three formats successfully. Source editing was also rerun with 0.3.0:
-14 replacements across six files, followed by `VERIFIED_PATCH_SET_WITH_MANUAL_REVIEW`.
+The offer/date pairs and 12-frame filmstrips of each MP4 were visually inspected for the
+changed text and gross layout problems. This is sampled visual inspection plus a full
+technical playback check, not frame-by-frame human approval. There is no narration or
+music in this fixture, so audio editing/preservation is not established by it.
+
+The installable ZIP was extracted into a fresh directory, every bundled file compared
+against the skill source, and its standalone `video-plan` command executed successfully.
+No renderer or dependencies are bundled in the ZIP.
 
 ## Limits and hosted checks
 
-Static, self-contained SVG/HTML only. No native design applications, JPEG regeneration,
-multi-page PDF regeneration, finished video or spoken audio. System fonts can substitute;
-SVG masks, legal context and complete visual fidelity need inspection. PDF rounding may
-fail the strict size check. See the [full contract](../skills/campaign-patch/references/rebuild.md).
-Receipts are unsigned local records, not independent attestations. Verification retains
-render-time DOM diagnostics rather than re-running the browser.
+Trusted HyperFrames source projects only; rendering executes project JavaScript and can
+resolve network dependencies. This is separate from the static rebuild sandbox. No native
+editor/finished-MP4 retouching, script-generated text edits, narration changes, or publication.
+Sampled OCR cannot establish every-frame correctness. Watch/listen to complete deliverables.
+Unsigned local receipts retain HyperFrames render-time checks rather than independently
+rerunning the renderer. Only Linux actual video rendering has been validated.
 
-GitHub Actions now includes a renderer job with actual optional dependencies. Hosted runs
-have been blocked from starting by the account's billing lock; no cross-platform or hosted
-success is inferred from this Linux run. Consult current Actions runs for subsequent status.
+The Linux renderer CI job now installs pinned HyperFrames, Node.js and FFmpeg, and enables
+the real video integration test. Previous hosted jobs could not start because of the
+GitHub account billing lock. Consult current Actions runs; no hosted/cross-platform success
+is inferred from this Linux run.
 
-Historical records: [0.2.0](VALIDATION-0.2.md) · [0.1.0](VALIDATION-0.1.md).
+Historical records: [0.3.0](VALIDATION-0.3.md) · [0.2.0](VALIDATION-0.2.md) · [0.1.0](VALIDATION-0.1.md).
