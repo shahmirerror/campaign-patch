@@ -35,6 +35,11 @@ def main():
                 assert page.locator('img').count()==4
                 page.locator('video').evaluate_all('els=>Promise.all(els.map(e=>new Promise(resolve=>{e.addEventListener("seeked",resolve,{once:true});e.currentTime=1.5})))')
                 page.wait_for_function('Array.from(document.querySelectorAll("video")).every(v=>v.readyState>=4&&!v.seeking)')
+                # Prime actual playback after seeking: Chromium's native data-URL
+                # player can retain a loading indicator until its first play event.
+                page.locator('video').evaluate_all('els=>Promise.all(els.map(async e=>{e.muted=true;await e.play()}))')
+                page.wait_for_timeout(200)
+                page.locator('video').evaluate_all('els=>els.forEach(e=>e.pause())')
                 # Let the native player's temporary seeking indicator settle.
                 page.wait_for_timeout(500)
                 page.screenshot(path=str(shots/f'video-overview-{width}.png'))
