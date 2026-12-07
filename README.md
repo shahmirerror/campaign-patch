@@ -164,6 +164,9 @@ confidence, aliases, exclusions, limits and exit codes.
 
 ## Development and proof
 
+See [Contributing](CONTRIBUTING.md) for starter tasks, a dependency-free demo, and bug-report
+and pull-request guidance.
+
 ```sh
 python3 -m unittest discover -s tests -v
 ```
