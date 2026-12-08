@@ -31,6 +31,7 @@ exports using my source map. Show the before/after checks.
 | Find variations | `20%`, `20 percent`, `twenty percent`, case/spacing variants and explicit aliases |
 | Connect an export to a source | Display a supplied mapping; never invent provenance |
 | Revise supported sources | Exact edits in text, Markdown, HTML, SVG text and SRT/VTT captions |
+| Package a client handoff | Verified source patch-set ZIP, review report, checksum manifest and offline integrity check |
 | Verify a patch set | Check planned output bytes; refuse stale plans and overwrite attempts |
 | Rebuild explicitly mapped exports | Static SVG → PNG and HTML → PNG/single-page PDF, separate from originals |
 | Check generated exports | Actual size/page count, requested-field OCR, text bounds, resources and before/after report |
@@ -141,6 +142,26 @@ the campaign. Use `python` or `py -3` if that is your Python command.
 `patched/` contains changed supported files only—not a complete campaign export. The delivery
 also includes `receipt.json` and `review.html`. Visual/audio review and publication remain
 separate. Regenerate old plans after upgrading: the verification workflow binds its version.
+
+## Hand off a verified source patch set
+
+After `apply`, create one ZIP for a reviewer or client:
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py bundle --plan demo-review/plan.json --out demo-delivery --zip campaign-handoff.zip
+python3 skills/campaign-patch/scripts/campaign_patch.py verify-bundle --zip campaign-handoff.zip
+```
+
+`bundle` first verifies the plan and delivery, then packages only `patched/`, the original
+review report, receipt, a checksum manifest, and a short handoff guide. Originals, unchanged
+assets and unrelated delivery files are excluded. The ZIP must be new and outside both
+the campaign and delivery folders. No upload or publishing happens.
+
+Recipients can run `verify-bundle` without your source folder or plan. It checks file
+inventory and internal checksums without extracting anything. **Checksums are unsigned:
+this detects inconsistent bytes, not sender authenticity or creative approval.** The archive
+contains changed source files only; manual graphics and native-editor work remain separate.
+[Handoff contract](skills/campaign-patch/references/handoff.md) · [Validation](docs/HANDOFF-VALIDATION.md).
 
 ## Change requests
 
