@@ -22,10 +22,11 @@ Find the old details, preview the source edits, and rebuild the supported
 exports using my source map. Show the before/after checks.
 ```
 
-## What 0.3.0 does
+## What 0.3.1 does
 
 | Workflow | Output |
 |---|---|
+| Read a spreadsheet change brief | UTF-8 CSV from Excel/Google Sheets, using the same rule validation as JSON |
 | Find details in PNG/JPEG | Local English OCR, confidence, highlighted locations |
 | Inspect PDF exports | Per-page raster/OCR plus positioned encoded-text findings when available |
 | Find variations | `20%`, `20 percent`, `twenty percent`, case/spacing variants and explicit aliases |
@@ -141,6 +142,35 @@ the campaign. Use `python` or `py -3` if that is your Python command.
 `patched/` contains changed supported files only—not a complete campaign export. The delivery
 also includes `receipt.json` and `review.html`. Visual/audio review and publication remain
 separate. Regenerate old plans after upgrading: the verification workflow binds its version.
+
+## Spreadsheet briefs: Excel or Google Sheets → review
+
+Export your change sheet as **UTF-8 CSV** and pass it directly to `--changes`. No spreadsheet
+package or account connection is needed. JSON still works. The importer reads literal cell
+values; it does not execute formulas or open `.xlsx` files.
+
+```csv
+id,old,new,scope,expected_matches
+launch-date,June 12,June 19,,7
+discount,20%,25%,,6
+signup-link,https://example.com/summer-early,https://example.com/summer-launch,url,1
+```
+
+Try the committed [spreadsheet brief](examples/changes.csv):
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py plan --root examples/summer-launch --changes examples/changes.csv --out csv-review
+python3 skills/campaign-patch/scripts/campaign_patch.py apply --plan csv-review/plan.json --out csv-delivery
+python3 skills/campaign-patch/scripts/campaign_patch.py verify --plan csv-review/plan.json --out csv-delivery
+```
+
+Inspect `csv-review/review.html` before applying. This is the same six-file, 14-replacement
+source demo shown above. Originals remain unchanged; the flattened PNG remains a manual item.
+![Actual source-review report generated from the included CSV brief](docs/screenshots/csv-review.png)
+
+CSV also works with `audit` and `rebuild-plan`. Required headers are `id,old,new`; optional
+columns support file scoping, discovery aliases and exact match counts. Invalid briefs fail
+before creating a report. [CSV format and export tips](skills/campaign-patch/references/spreadsheet-briefs.md).
 
 ## Change requests
 

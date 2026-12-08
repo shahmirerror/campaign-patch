@@ -16,7 +16,7 @@ All inputs must be UTF-8 (a UTF-8 BOM is preserved). Maximum 5 MiB per editable 
 
 ## Rules
 
-Required document: `{"changes": [...]}`. Each entry requires a unique `id`, `old`, and `new`. Values must be nonempty, different, single-line strings, at most 2000 characters. Optional fields:
+JSON document: `{"changes": [...]}`. A UTF-8 CSV brief can supply the same rules; see [spreadsheet-briefs.md](spreadsheet-briefs.md). Each entry requires a unique `id`, `old`, and `new`. Values must be nonempty, different, single-line strings, at most 2000 characters. Optional fields:
 
 - `scope`: `text` (default) or `url`.
 - `files`: a nonempty list of root-relative, case-sensitive glob patterns (default `['*']`). Matching uses Python `fnmatchcase`: `*` **also matches slashes**. `*.html` includes nested HTML. `emails/*` includes every descendant of emails. Paths are never renamed.
