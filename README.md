@@ -22,15 +22,22 @@ Find the old details, preview the source edits, and rebuild the supported
 exports using my source map. Show the before/after checks.
 ```
 
-## What 0.3.0 does
+## What 0.3.2 does
 
 | Workflow | Output |
 |---|---|
+| Check local prerequisites | `doctor` reports missing tools without installing anything |
+| Validate a brief before scanning assets | `check-changes` produces normalized JSON and an escaped review |
+| Export an asset inventory | CSV and JSON distinguish candidates, manual assets and exclusions |
+| Triage audit results in a spreadsheet | `findings.csv` retains coverage rows, uncertainty and uninspected assets |
+| Share a client revision summary | Verified delivery → HTML, Markdown and JSON with manual work listed |
+| Read a spreadsheet change brief | UTF-8 CSV from Excel/Google Sheets, using the same rule validation as JSON |
 | Find details in PNG/JPEG | Local English OCR, confidence, highlighted locations |
 | Inspect PDF exports | Per-page raster/OCR plus positioned encoded-text findings when available |
 | Find variations | `20%`, `20 percent`, `twenty percent`, case/spacing variants and explicit aliases |
 | Connect an export to a source | Display a supplied mapping; never invent provenance |
 | Revise supported sources | Exact edits in text, Markdown, HTML, SVG text and SRT/VTT captions |
+| Package a client handoff | Verified source patch-set ZIP, review report, checksum manifest and offline integrity check |
 | Verify a patch set | Check planned output bytes; refuse stale plans and overwrite attempts |
 | Rebuild explicitly mapped exports | Static SVG → PNG and HTML → PNG/single-page PDF, separate from originals |
 | Check generated exports | Actual size/page count, requested-field OCR, text bounds, resources and before/after report |
@@ -141,6 +148,74 @@ the campaign. Use `python` or `py -3` if that is your Python command.
 `patched/` contains changed supported files only—not a complete campaign export. The delivery
 also includes `receipt.json` and `review.html`. Visual/audio review and publication remain
 separate. Regenerate old plans after upgrading: the verification workflow binds its version.
+
+## Spreadsheet briefs: Excel or Google Sheets → review
+
+Export your change sheet as **UTF-8 CSV** and pass it directly to `--changes`. No spreadsheet
+package or account connection is needed. JSON still works. The importer reads literal cell
+values; it does not execute formulas or open `.xlsx` files.
+
+```csv
+id,old,new,scope,expected_matches
+launch-date,June 12,June 19,,7
+discount,20%,25%,,6
+signup-link,https://example.com/summer-early,https://example.com/summer-launch,url,1
+```
+
+Try the committed [spreadsheet brief](examples/changes.csv):
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py plan --root examples/summer-launch --changes examples/changes.csv --out csv-review
+python3 skills/campaign-patch/scripts/campaign_patch.py apply --plan csv-review/plan.json --out csv-delivery
+python3 skills/campaign-patch/scripts/campaign_patch.py verify --plan csv-review/plan.json --out csv-delivery
+```
+
+Inspect `csv-review/review.html` before applying. This is the same six-file, 14-replacement
+source demo shown above. Originals remain unchanged; the flattened PNG remains a manual item.
+![Actual source-review report generated from the included CSV brief](docs/screenshots/csv-review.png)
+
+CSV also works with `audit` and `rebuild-plan`. Required headers are `id,old,new`; optional
+columns support file scoping, discovery aliases and exact match counts. Invalid briefs fail
+before creating a report. [CSV format and export tips](skills/campaign-patch/references/spreadsheet-briefs.md).
+
+## Hand off a verified source patch set
+
+After `apply`, create one ZIP for a reviewer or client:
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py bundle --plan demo-review/plan.json --out demo-delivery --zip campaign-handoff.zip
+python3 skills/campaign-patch/scripts/campaign_patch.py verify-bundle --zip campaign-handoff.zip
+```
+
+`bundle` first verifies the plan and delivery, then packages only `patched/`, the original
+review report, receipt, a checksum manifest, and a short handoff guide. Originals, unchanged
+assets and unrelated delivery files are excluded. The ZIP must be new and outside both
+the campaign and delivery folders. No upload or publishing happens.
+
+Recipients can run `verify-bundle` without your source folder or plan. It checks file
+inventory and internal checksums without extracting anything. **Checksums are unsigned:
+this detects inconsistent bytes, not sender authenticity or creative approval.** The archive
+contains changed source files only; manual graphics and native-editor work remain separate.
+[Handoff contract](skills/campaign-patch/references/handoff.md) · [Validation](docs/HANDOFF-VALIDATION.md).
+
+## Five workflow additions: setup → client review
+
+```sh
+python3 skills/campaign-patch/scripts/campaign_patch.py doctor --workflow source
+python3 skills/campaign-patch/scripts/campaign_patch.py check-changes --changes examples/changes.csv --out brief-review
+python3 skills/campaign-patch/scripts/campaign_patch.py inventory --root examples/summer-launch --out asset-inventory
+# Every audit now also writes findings.csv, including assets/pages with no findings.
+python3 skills/campaign-patch/scripts/campaign_patch.py summarize --plan demo-review/plan.json --delivery demo-delivery --out client-summary
+```
+
+![Actual client summary generated from the sample verified delivery](docs/screenshots/revision-summary.png)
+
+[Open the actual sample summary](docs/revision-summary.html) · [Validation](docs/VALIDATION-0.3.2.md)
+
+`doctor` checks prerequisite presence, not rendering or OCR quality. Brief validation checks
+rules, not campaign match counts. Inventory candidates still need parsing and review.
+The client summary verifies source/delivery bytes and lists manual assets; creative approval
+remains separate. [Commands, CSV export details and limits](skills/campaign-patch/references/workflow-kit.md).
 
 ## Change requests
 

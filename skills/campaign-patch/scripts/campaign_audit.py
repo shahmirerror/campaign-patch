@@ -417,6 +417,8 @@ def audit(root, rules, out, source_map=None, max_pages=5, max_assets=100):
                                   "Source links are user-supplied hints; they do not prove export provenance.",
                                   "Page limits, unreadable text and unsupported formats remain visible in coverage.",
                                   "Review context before changing historical, legal or unrelated values."]}
+        from campaign_workflow import findings_csv
+        findings_csv(report, staging / "findings.csv")
         write_json(staging / "audit.json", report)
         (staging / "audit.html").write_bytes(render_audit(report).encode("utf-8"))
         if out.exists():

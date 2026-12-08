@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import difflib
 import fnmatch
 import hashlib
@@ -17,7 +19,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-VERSION = "0.3.0"
+VERSION = "0.3.2"
 SCHEMA = "campaign-patch/1"
 SUPPORTED = {".txt", ".md", ".html", ".htm", ".svg", ".srt", ".vtt"}
 PRUNED = {"node_modules", "__pycache__", "vendor", "dist", "build"}
@@ -117,6 +119,55 @@ def load_rules(document):
             if left["scope"] == right["scope"] and (left["old"] in right["old"] or right["old"] in left["old"]):
                 raise PatchError("Overlapping old values are ambiguous; split these changes into separate plans")
     return rules
+
+
+def read_changes(path):
+    """Read JSON or a UTF-8 spreadsheet CSV into the same validated rules."""
+    path = Path(path)
+    if path.suffix.lower() != ".csv":
+        return load_rules(read_json(path))
+    try:
+        with path.open("rb") as source:
+            raw = source.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise PatchError("Changes CSV must be at most 5 MiB")
+        reader = csv.reader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
+        header = next(reader, None)
+        allowed = {"id", "old", "new", "scope", "files", "expected_matches", "aliases"}
+        if (not header or len(set(header)) != len(header)
+                or not {"id", "old", "new"}.issubset(header) or set(header) - allowed):
+            raise PatchError("CSV needs unique id,old,new headers; optional: scope,files,expected_matches,aliases")
+        rules = []
+        for cells in reader:
+            line = reader.line_num
+            if not cells or all(cell == "" for cell in cells):
+                continue
+            if len(cells) != len(header):
+                raise PatchError(f"CSV line {line}: expected {len(header)} cells, got {len(cells)}; quote values containing commas")
+            row = dict(zip(header, cells))
+            rule = {"id": row["id"].strip(), "old": row["old"], "new": row["new"]}
+            if row.get("scope", "").strip():
+                rule["scope"] = row["scope"].strip()
+            for field in ("files", "aliases"):
+                if row.get(field, ""):
+                    rule[field] = [value.strip() for value in row[field].split("|")]
+                    if any(not value for value in rule[field]):
+                        raise PatchError(f"CSV line {line}: {field} contains an empty pipe-separated value")
+            count = row.get("expected_matches", "").strip()
+            if count:
+                if not re.fullmatch(r"[0-9]{1,10}", count) or int(count) < 1:
+                    raise PatchError(f"CSV line {line}: expected_matches must be a positive integer (at most 10 digits)")
+                rule["expected_matches"] = int(count)
+            try:
+                load_rules({"changes": [rule]})
+            except PatchError as exc:
+                raise PatchError(f"CSV line {line}: {exc}") from exc
+            rules.append(rule)
+            if len(rules) > 100:
+                raise PatchError("Provide between 1 and 100 changes")
+        return load_rules({"changes": rules})
+    except (OSError, UnicodeError, csv.Error) as exc:
+        raise PatchError(f"Cannot read changes CSV {path}: {exc}") from exc
 
 
 def active_rules(rules, rel, scope):
@@ -406,7 +457,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("plan", help="Scan and write a preview; never edit source assets")
     p.add_argument("--root", required=True)
-    p.add_argument("--changes", required=True)
+    p.add_argument("--changes", required=True, help="Changes JSON or UTF-8 CSV exported from a spreadsheet")
     p.add_argument("--out", required=True, help="New review directory outside the campaign")
     for name in ("apply", "verify"):
         p = sub.add_parser(name)
@@ -414,7 +465,7 @@ def main(argv=None):
         p.add_argument("--out", required=True, help="Separate patch-set directory")
     p = sub.add_parser("audit", help="Read-only discovery in images, PDFs and supported source text")
     p.add_argument("--root", required=True)
-    p.add_argument("--changes", required=True)
+    p.add_argument("--changes", required=True, help="Changes JSON or UTF-8 CSV exported from a spreadsheet")
     p.add_argument("--out", required=True, help="New audit directory outside the campaign")
     p.add_argument("--source-map", help="Optional explicit export-to-source JSON map")
     p.add_argument("--max-pages", type=int, default=5, help="Maximum pages per PDF (1–20, default 5)")
@@ -422,7 +473,7 @@ def main(argv=None):
     p.add_argument("--fail-on-findings", action="store_true", help="Exit 1 for old details, uncertainty or uninspected assets")
     p = sub.add_parser("rebuild-plan", help="Preview regeneration from explicitly mapped, static local sources")
     p.add_argument("--root", required=True)
-    p.add_argument("--changes", required=True)
+    p.add_argument("--changes", required=True, help="Changes JSON or UTF-8 CSV exported from a spreadsheet")
     p.add_argument("--source-map", required=True)
     p.add_argument("--out", required=True)
     for name in ("rebuild", "verify-rebuild"):
@@ -431,15 +482,45 @@ def main(argv=None):
         p.add_argument("--out", required=True)
         if name == "rebuild":
             p.add_argument("--chromium", help="Optional installed Chromium executable")
+    p = sub.add_parser("bundle", help="Verify and package a source patch set for handoff")
+    p.add_argument("--plan", required=True)
+    p.add_argument("--out", required=True, help="Existing verified delivery directory")
+    p.add_argument("--zip", required=True, help="New ZIP outside the source and delivery")
+    p = sub.add_parser("verify-bundle", help="Check ZIP integrity without extracting or accessing source assets")
+    p.add_argument("--zip", required=True)
+    p = sub.add_parser("doctor", help="Check local prerequisites without installing anything")
+    p.add_argument("--workflow", choices=["source", "images", "pdf", "rebuild"], default="source")
+    p.add_argument("--chromium", help="Existing Chromium executable")
+    p = sub.add_parser("check-changes", help="Validate a JSON/CSV brief before selecting assets")
+    p.add_argument("--changes", required=True)
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("inventory", help="Export a read-only asset inventory")
+    p.add_argument("--root", required=True)
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("summarize", help="Create a client summary from a verified delivery")
+    p.add_argument("--plan", required=True)
+    p.add_argument("--delivery", required=True)
+    p.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in {"doctor", "check-changes", "inventory", "summarize"}:
+            from campaign_workflow import run
+            return run(args)
+        if args.command in {"bundle", "verify-bundle"}:
+            from campaign_bundle import bundle_patch_set, verify_bundle
+            if args.command == "bundle":
+                archive = bundle_patch_set(read_json(args.plan), args.out, args.zip)
+                print(f"BUNDLE_WRITTEN_REVIEW_REQUIRED: {archive}; changed source files only")
+            else:
+                print(verify_bundle(args.zip))
+            return 0
         if args.command in {"rebuild-plan", "rebuild", "verify-rebuild"}:
             from campaign_rebuild import write_plan, rebuild, verify_rebuild
             if args.command == "rebuild-plan":
                 root = Path(args.root).resolve(strict=True)
                 if not root.is_dir():
                     raise PatchError("Campaign root must be a directory")
-                plan = write_plan(root, load_rules(read_json(args.changes)), read_json(args.source_map), args.out)
+                plan = write_plan(root, read_changes(args.changes), read_json(args.source_map), args.out)
                 print(f"{plan['status']}: {len(plan['exports'])} mapped exports; preview {Path(args.out).absolute() / 'preview.html'}")
                 return 2 if plan["errors"] else 0
             plan = read_json(args.plan)
@@ -455,7 +536,7 @@ def main(argv=None):
             root = Path(args.root).resolve(strict=True)
             if not root.is_dir():
                 raise PatchError("Campaign root must be a directory")
-            report = audit(root, load_rules(read_json(args.changes)), args.out,
+            report = audit(root, read_changes(args.changes), args.out,
                            read_json(args.source_map) if args.source_map else None,
                            args.max_pages, args.max_assets)
             print(f"{report['status']}: {report['old_findings']} old-detail candidates; review {Path(args.out).absolute() / 'audit.html'}")
@@ -465,7 +546,7 @@ def main(argv=None):
             if not root.is_dir():
                 raise PatchError("Campaign root must be a directory")
             out = external_destination(root, args.out)
-            plan = build_plan(root, load_rules(read_json(args.changes)))
+            plan = build_plan(root, read_changes(args.changes))
             stage = Path(tempfile.mkdtemp(prefix=".campaign-review-", dir=out.parent))
             try:
                 write_json(stage / "plan.json", plan)
