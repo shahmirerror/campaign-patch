@@ -1,3 +1,29 @@
+# Spreadsheet brief validation — 0.3.1
+
+Executed 8 December 2026 in the Linux Cloud workspace.
+
+- `python -m unittest discover -s tests -v`: **87 tests passed, no skips**. Includes
+  nine new CSV tests and the existing source, OCR/PDF and actual renderer integrations.
+- Spreadsheet cases cover UTF-8 BOM, CRLF, quoted commas/quotes, Unicode, literal spaces,
+  reordered/optional columns, aliases, file scopes and expected counts. Invalid headers,
+  row lengths, quoting, UTF-8, lists, counts, duplicate IDs, overlapping old values and
+  oversized briefs are rejected. Invalid input creates no plan output.
+- CSV/JSON equivalence: the committed `examples/changes.csv` normalizes to the same rules
+  as `examples/changes.json`. The CLI produced six changed source files and 14 replacements;
+  `apply` and `verify` succeeded with the existing manual-review status. Source hashes were
+  unchanged, and a deliberately altered delivery was rejected by verification.
+- CSV audit detects a discovery alias without turning it into an authorized literal edit.
+  CSV rebuild planning accepts the three existing mapped exports.
+- A separate real CSV plan/apply/verify demo ran in the workspace. Its source-review report
+  passed 1280px and 390px viewport checks, with six proposed files and no horizontal overflow.
+  The committed `docs/screenshots/csv-review.png` is an actual Chromium capture of that report.
+
+This validates exported CSV input, not Excel/Google Sheets integration or workbook/formula
+execution. No hosted CI or Windows/macOS execution is claimed for this update. The historical
+0.3.0 evaluation records below remain scoped to their original run.
+
+---
+
 # Validation record — 0.3.0
 
 Executed December 4, 2026 in Linux Cloud with Python 3.12.14, Chromium 156,

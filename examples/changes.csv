@@ -1,0 +1,4 @@
+id,old,new,scope,expected_matches
+launch-date,June 12,June 19,,7
+discount,20%,25%,,6
+signup-link,https://example.com/summer-early,https://example.com/summer-launch,url,1
