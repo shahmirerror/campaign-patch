@@ -19,7 +19,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 SCHEMA = "campaign-patch/1"
 SUPPORTED = {".txt", ".md", ".html", ".htm", ".svg", ".srt", ".vtt"}
 PRUNED = {"node_modules", "__pycache__", "vendor", "dist", "build"}
@@ -482,8 +482,38 @@ def main(argv=None):
         p.add_argument("--out", required=True)
         if name == "rebuild":
             p.add_argument("--chromium", help="Optional installed Chromium executable")
+    p = sub.add_parser("bundle", help="Verify and package a source patch set for handoff")
+    p.add_argument("--plan", required=True)
+    p.add_argument("--out", required=True, help="Existing verified delivery directory")
+    p.add_argument("--zip", required=True, help="New ZIP outside the source and delivery")
+    p = sub.add_parser("verify-bundle", help="Check ZIP integrity without extracting or accessing source assets")
+    p.add_argument("--zip", required=True)
+    p = sub.add_parser("doctor", help="Check local prerequisites without installing anything")
+    p.add_argument("--workflow", choices=["source", "images", "pdf", "rebuild"], default="source")
+    p.add_argument("--chromium", help="Existing Chromium executable")
+    p = sub.add_parser("check-changes", help="Validate a JSON/CSV brief before selecting assets")
+    p.add_argument("--changes", required=True)
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("inventory", help="Export a read-only asset inventory")
+    p.add_argument("--root", required=True)
+    p.add_argument("--out", required=True)
+    p = sub.add_parser("summarize", help="Create a client summary from a verified delivery")
+    p.add_argument("--plan", required=True)
+    p.add_argument("--delivery", required=True)
+    p.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in {"doctor", "check-changes", "inventory", "summarize"}:
+            from campaign_workflow import run
+            return run(args)
+        if args.command in {"bundle", "verify-bundle"}:
+            from campaign_bundle import bundle_patch_set, verify_bundle
+            if args.command == "bundle":
+                archive = bundle_patch_set(read_json(args.plan), args.out, args.zip)
+                print(f"BUNDLE_WRITTEN_REVIEW_REQUIRED: {archive}; changed source files only")
+            else:
+                print(verify_bundle(args.zip))
+            return 0
         if args.command in {"rebuild-plan", "rebuild", "verify-rebuild"}:
             from campaign_rebuild import write_plan, rebuild, verify_rebuild
             if args.command == "rebuild-plan":
