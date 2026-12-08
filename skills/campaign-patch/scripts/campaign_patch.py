@@ -431,8 +431,22 @@ def main(argv=None):
         p.add_argument("--out", required=True)
         if name == "rebuild":
             p.add_argument("--chromium", help="Optional installed Chromium executable")
+    p = sub.add_parser("bundle", help="Verify and package a source patch set for handoff")
+    p.add_argument("--plan", required=True)
+    p.add_argument("--out", required=True, help="Existing verified delivery directory")
+    p.add_argument("--zip", required=True, help="New ZIP outside the source and delivery")
+    p = sub.add_parser("verify-bundle", help="Check ZIP integrity without extracting or accessing source assets")
+    p.add_argument("--zip", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in {"bundle", "verify-bundle"}:
+            from campaign_bundle import bundle_patch_set, verify_bundle
+            if args.command == "bundle":
+                archive = bundle_patch_set(read_json(args.plan), args.out, args.zip)
+                print(f"BUNDLE_WRITTEN_REVIEW_REQUIRED: {archive}; changed source files only")
+            else:
+                print(verify_bundle(args.zip))
+            return 0
         if args.command in {"rebuild-plan", "rebuild", "verify-rebuild"}:
             from campaign_rebuild import write_plan, rebuild, verify_rebuild
             if args.command == "rebuild-plan":

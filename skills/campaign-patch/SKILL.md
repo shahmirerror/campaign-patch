@@ -93,6 +93,16 @@ List native-tool work separately. For an unsupported PNG/JPEG or PDF recipe with
 
 Never report an entire campaign as verified just because the patch-set check passed. Entity-split phrases, paraphrases, legal conditions, linked documents, spoken audio and unsupported formats can still carry old details. Explicitly distinguish `unchanged` (no literal editable match) from reviewed-and-current.
 
+## Optional: package a client handoff
+
+When the user asks for a ZIP or handoff package, read [references/handoff.md](references/handoff.md).
+After producing the source patch set, run `bundle --plan <review-folder>/plan.json --out
+<delivery-folder> --zip <new-handoff.zip>`, then `verify-bundle --zip <new-handoff.zip>`.
+The archive includes changed source files and review artifacts only. Do not add original
+campaign assets, private notes, source plans or unsupported manual assets to the package.
+Explain that the checksum manifest is unsigned and that creative review remains required.
+Packaging does not authorize uploading or sending the ZIP to anyone.
+
 ## Deliver
 
 Link the review and revised files. State changed files and replacements, the exact verification status, any visual/audio checks actually performed, excluded scope, and manual work remaining. Keep the normal response short and place detail in the review artifact. Plans/reviews contain campaign copy: keep them local unless sharing was requested.
